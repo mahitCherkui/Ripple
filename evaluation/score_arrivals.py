@@ -21,7 +21,6 @@ import argparse
 import heapq
 import json
 import logging
-import pickle
 from pathlib import Path
 
 import numpy as np
@@ -30,9 +29,10 @@ import pandas as pd
 from evaluation.leakage import assert_no_future
 from evaluation.metrics import coverage, horizon_bucket, summarize
 from models.arrival import ArrivalPredictor, SpeedLookup, trip_pace
-from models.arrival_ml import ArrivalGBM, active_incidents, crash_on_path, time_split
+from models.arrival_ml import FEATURES, ArrivalGBM, active_incidents, crash_on_path, time_split
 from models.arrival_ml import tune as tune_gbm
 from models.conformal import AdaptiveConformal, conformity_scores
+from models.registry import Registry
 from pipeline import lake
 from pipeline.gtfs import Schedule
 from pipeline.speeds import intervals
@@ -334,10 +334,29 @@ def main(argv: list[str] | None = None) -> None:
                     "ml_low", "ml_high", "bucket", "pred_bucket", "route_id"]
             test[keep].to_parquet(Path(args.lake) / "arrival_test_rows.parquet")  # for offline calibration work
             final = ArrivalGBM(**params).fit(r[r["actual"] <= r["issued_at"].max()])  # live: all outcomes
-            args.model.parent.mkdir(parents=True, exist_ok=True)
-            with open(args.model, "wb") as fh:
-                pickle.dump({"model": final, "q_norm": results["head_to_head"][
-                    "latest_q_norm_by_predicted_horizon"]}, fh)
+            bundle = {"model": final, "q_norm": results["head_to_head"]["latest_q_norm_by_predicted_horizon"]}
+            reg = Registry(args.model.parent / "registry", args.model)
+            version = reg.register(bundle, {
+                "kind": "arrival_gbm",
+                "features": list(FEATURES),
+                "hyperparameters": {k: getattr(final, k) for k in
+                                    ("learning_rate", "max_leaf_nodes", "min_samples_leaf",
+                                     "l2_regularization", "max_iter")},
+                "trained_through": str(r["issued_at"].max()),
+                "train_rows": int((r["actual"] <= r["issued_at"].max()).sum()),
+                "data_span_utc": results["data_span_utc"],
+                "held_out": {"from": str(cut), "rows": int(len(test)),
+                             "mae_s": results["head_to_head"]["overall"]["ripple"]["mae_s"],
+                             "capmetro_mae_s": results["head_to_head"]["overall"]["capmetro"]["mae_s"],
+                             "coverage_80": results["head_to_head"]["coverage_80"]},
+            })
+            # judge this run's recipe by its held-out model (gbm) and the champion only on
+            # rows issued after the champion's own training data ended: neither saw them
+            decision = reg.decide(version, test.assign(challenger_pred=test["ml_predicted"]),
+                                  lambda b, rows: b["model"].predict(rows)["ml_predicted"])
+            results["model_registry"] = {"version": version, "champion": reg.champion(), **decision.__dict__}
+            log.info("registry: %s -> %s (%s)", version, "PROMOTED" if decision.promoted else "kept champion",
+                     decision.reason)
             scored = test.rename(columns={"ml_predicted": "ripple"})
         else:
             log.warning("too few rows for a time split (%d train, %d test)", len(train), len(test))
