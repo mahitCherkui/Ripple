@@ -31,7 +31,8 @@ Stages 1 to 3 foundation, built on real recorded data. See [`docs/results.md`](d
 | Crash impact: synthetic control (de-meaned, placebo-in-space ranges) vs same-hour baseline | ✅ rain-day placebo test passes; runs on real crashes (pooled street cells, 15-min blocks) |
 | Austin street-speed forecast scoring (same-as-now, usual-for-hour, blend) at 15/30/60 min | ✅ |
 | Feed and model health report (`health.json`, site `/status/`) | ✅ |
-| All-day refresh loop: rebuild, retrain, rescore, re-export, regenerate results every 2 h | ✅ `scripts/refresh_loop.sh` |
+| Hourly refresh loop: rebuild, retrain (with walk-forward tuning), rescore, re-export, regenerate results | ✅ `make refresh` |
+| Live arrival serving: trained model in memory, new predictions every 15 s from the newest snapshots | ✅ `make live`, about 0.9 s per tick, data under 20 s old |
 | Leakage guards, date splits, hash-chained prediction ledger | ✅ tested |
 | JSON export in the API's shape | ✅ read by the website in [`web/`](web/README.md) |
 | Rust matcher, Java API, Docker/AWS | ⏳ Stage 2/4 (see each folder's README) |
@@ -51,7 +52,8 @@ make check       # fetch every feed once and validate it
 make record      # record until Ctrl-C (about 15 MB/hour)
 make build score export
 make forecast impact health results   # speed forecasts, real-crash impact, feed health, docs/results.md
-scripts/refresh_loop.sh 120 12        # all of the above every 2 h while recording
+make refresh     # all of the above every hour while recording (training)
+make live        # arrivals every 15 s from the newest data (serving)
 make crashes duration eda    # crash history, duration model, charts
 ```
 

@@ -1,6 +1,6 @@
 PY ?= .venv/bin/python
 
-.PHONY: setup check record build score ablate export duration crashes sample demo eda test lint results impact forecast health
+.PHONY: setup check record build score ablate export duration crashes sample demo eda test lint results impact forecast health live refresh
 
 setup:            ## create the virtualenv and install everything
 	python3 -m venv .venv
@@ -49,3 +49,9 @@ lint:
 
 eda:              ## chart the crash history (docs/img)
 	$(PY) scripts/crash_eda.py
+
+live:  ## serve arrivals every 15 s from the newest snapshots (run beside `make record`)
+	$(PY) -m evaluation.live
+
+refresh:  ## rebuild, retrain, rescore and re-export every hour
+	scripts/refresh_loop.sh 60 24

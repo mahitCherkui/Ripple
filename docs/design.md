@@ -88,6 +88,23 @@ actually cleared, and a rider alert cares about the latter. It's still the best 
 available at scale. Bus speeds recovering near the crash would be a better label once months
 of bus data exist.
 
+## Training vs serving
+
+Two loops, on purpose:
+
+| | Training: `scripts/refresh_once.sh` (hourly) | Serving: `evaluation/live.py` (every 15 s) |
+|---|---|---|
+| Reads | the whole recording | the last 15 min of bus positions, 30 min of CapMetro predictions, 2 h of incidents |
+| Does | rebuild lake, match, speeds, replay, tune + train, score, export | match new pings, live segment speeds, predict, correct with the trained model, add calibrated range |
+| Takes | minutes | about 0.9 s (measured per tick in `live.json`) |
+| Writes | the whole export folder, swapped in | `arrivals/` swapped in as one folder, plus `live.json` |
+
+The serving loop reloads the model and lake-derived state (schedule, segments, dwell per stop,
+usual speeds) whenever the hourly run replaces them. Both loops take the same mkdir lock
+(`data/export/.swap.lock`) before moving folders, and every JSON file is written to a temp
+name and renamed, so the website never reads a half-written file or a half-swapped set. The
+hourly swap keeps the live `arrivals/` when the serving loop is running, since it is fresher.
+
 ## Prediction ranges
 
 `models/conformal.py` implements split conformal (fixed width) and Adaptive Conformal
