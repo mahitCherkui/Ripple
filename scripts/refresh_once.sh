@@ -38,5 +38,15 @@ step impact $PY -m evaluation.impact_report --lake data/lake || exit 1
 step export $PY -m evaluation.export --lake data/lake --raw data/raw --out data/export/v1.next || exit 1
 cp docs/results/crash_impact.json data/export/v1.next/crash_impact.json
 step health $PY -m evaluation.health --raw data/raw --out data/export/v1.next/health.json || exit 1
+# keep the live 15 s arrivals (evaluation/live.py) if that loop is running: it writes them
+# fresher than this hourly snapshot. The swap lock stops both moving folders at once.
+SWAP=data/export/.swap.lock
+GOT=0
+for _ in $(seq 1 50); do mkdir "$SWAP" 2>/dev/null && { GOT=1; break; }; sleep 0.2; done
+if [ -f data/export/v1/live.json ] && [ -d data/export/v1/arrivals ]; then
+  rm -rf data/export/v1.next/arrivals && mv data/export/v1/arrivals data/export/v1.next/arrivals
+  cp data/export/v1/live.json data/export/v1.next/live.json
+fi
 rm -rf data/export/v1 && mv data/export/v1.next data/export/v1
+[ "$GOT" = 1 ] && rmdir "$SWAP"  # never remove the live loop's lock
 step results $PY scripts/write_results.py
