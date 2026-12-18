@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ripple"
+version = "0.1.0"
+description = "Predicts how Austin crashes ripple into street speeds and bus arrival times."
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "pyarrow>=15",
+  "duckdb>=1.0",
+  "requests>=2.31",
+  "protobuf>=4.25",
+  "gtfs-realtime-bindings>=1.0",
+  "scikit-learn>=1.4",
+  "scikit-survival>=0.23",
+  "scipy>=1.11",
+  "networkx>=3.2",
+]
+
+[project.optional-dependencies]
+gnn = ["torch>=2.2"]
+streets = ["osmnx>=2.0"]
+dev = ["pytest>=8", "ruff>=0.5", "matplotlib>=3.8"]
+
+[tool.setuptools.packages.find]
+include = ["recorder*", "pipeline*", "models*", "evaluation*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "network: hits live public feeds (deselect with -m 'not network')",
+]
+addopts = "-m 'not network'"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
