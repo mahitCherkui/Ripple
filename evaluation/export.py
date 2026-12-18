@@ -184,7 +184,8 @@ def forecasts(segments, speeds, at, usual: HistoricalAverage, out_dir: Path) -> 
 
 
 def arrivals(schedule, segments, matched, speeds, official, inc, at, model_path: Path | None, out_dir: Path,
-             predictor: ArrivalPredictor | None = None, bundle: dict | None = None) -> int:
+             predictor: ArrivalPredictor | None = None, bundle: dict | None = None,
+             rows_out: list | None = None) -> int:
     """Live arrivals for every stop, as of `at`.
 
     Physics model first (segment travel times), then the trained model (models/arrival_ml)
@@ -270,6 +271,9 @@ def arrivals(schedule, segments, matched, speeds, official, inc, at, model_path:
             P.loc[ok, "high"] = (ml["ml_high"] + pad).astype(utc)
             P.loc[ok, "model"] = "trained"
 
+    if rows_out is not None:  # the live loop logs what it served
+        rows_out.append(P[["trip_id", "stop_id", "stop_sequence", "route_id", "vehicle_id", "shown", "low", "high",
+                           "capmetro", "model", "crash_on_path"]].assign(issued_at=at))
     by_stop: dict[str, list] = {}
     for r in P.itertuples(index=False):
         # GTFS times past 24:00 are on the previous service day: anchor each time to the

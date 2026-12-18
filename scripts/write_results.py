@@ -88,6 +88,21 @@ def arrivals_section() -> str:
     return "\n".join(s)
 
 
+def live_section() -> str:
+    v = load("live_served")
+    if not v or "overall" not in v:
+        return "_No served prediction has an observed arrival yet._"
+    o = v["overall"]
+    return (f"Predictions **actually served** by the 15-second live loop, logged once a minute before the "
+            f"bus arrived; ledger intact: {v['audit']['intact']} ({v['audit']['entries']} files). Served "
+            f"{v['served_span_utc'][0]} to {v['served_span_utc'][1]} UTC.\n\n"
+            + table(["Horizon", "n", "Ripple MAE s", "CapMetro MAE s", "80% range coverage"],
+                    [[f"{b['horizon_min']} min", b["n"], b["ripple_mae_s"], b["capmetro_mae_s"], b["coverage_80"]]
+                     for b in v["by_horizon"]]
+                    + [["**all**", o["ripple"]["n"], o["ripple"]["mae_s"], o["capmetro"]["mae_s"],
+                        v.get("coverage_80")]]))
+
+
 def ablation_section() -> str:
     a = load("arrival_ablation")
     if not a:
@@ -171,6 +186,10 @@ below was measured by a script in this repo. Re-run `make results` after new dat
 ## 1. Bus arrivals: Ripple vs CapMetro
 
 {arrivals_section()}
+
+### Live, as served (not a replay)
+
+{live_section()}
 
 ### Ablation (physics model only)
 

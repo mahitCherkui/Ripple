@@ -102,7 +102,7 @@ class LiveState:
         return True
 
 
-def tick(state: LiveState, out: Path, now: pd.Timestamp | None = None) -> dict:
+def tick(state: LiveState, out: Path, now: pd.Timestamp | None = None, log_dir: Path | None = None) -> dict:
     now = now or pd.Timestamp.now(tz="UTC")
     t0 = time.perf_counter()
     timing = {}
@@ -130,8 +130,9 @@ def tick(state: LiveState, out: Path, now: pd.Timestamp | None = None) -> dict:
     t = time.perf_counter()
     staging = out / ".live_staging"
     shutil.rmtree(staging, ignore_errors=True)
+    served: list = []
     n = arrivals(state.schedule, state.segments, matched, speeds, official, inc, at, None, staging,
-                 predictor=state.predictor, bundle=state.bundle)
+                 predictor=state.predictor, bundle=state.bundle, rows_out=served)
     timing["predict_write_s"] = time.perf_counter() - t
 
     # swap the complete folder in: no stale stop files, no half-updated set
@@ -156,8 +157,35 @@ def tick(state: LiveState, out: Path, now: pd.Timestamp | None = None) -> dict:
         "model": "trained" if state.bundle else "physics only",
         "status": "ok",
     }
+    if served and log_dir is not None:
+        info["logged"] = log_served(served[0], log_dir, now)
     write(out / "live.json", info)
     return info
+
+
+def log_served(p: pd.DataFrame, log_dir: Path, now: pd.Timestamp) -> bool:
+    """Save what was served, once a minute, before any of those buses arrive.
+
+    One Parquet file per minute; its SHA-256 goes into a hash-chained ledger, so a logged
+    prediction cannot be edited afterward without breaking every later hash.
+    """
+    import hashlib
+
+    from evaluation.ledger import Ledger
+
+    minute = now.floor("min")
+    day = minute.tz_convert("America/Chicago").strftime("%Y-%m-%d")
+    f = log_dir / f"date={day}" / f"{minute.strftime('%Y%m%dT%H%M')}.parquet"
+    if f.exists():
+        return False
+    f.parent.mkdir(parents=True, exist_ok=True)
+    tmp = f.with_suffix(".tmp")
+    p.rename(columns={"shown": "predicted"}).to_parquet(tmp, index=False)
+    os.replace(tmp, f)
+    digest = hashlib.sha256(f.read_bytes()).hexdigest()
+    Ledger(log_dir / "ledger.jsonl").append({"file": str(f.relative_to(log_dir)), "sha256": digest,
+                                             "rows": int(len(p))})
+    return True
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -168,6 +196,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--out", type=Path, default=Path("data/export/v1"))
     ap.add_argument("--every", type=float, default=15.0, help="seconds between ticks")
     ap.add_argument("--once", action="store_true")
+    ap.add_argument("--log", type=Path, default=Path("data/live_log"), help="served-prediction log")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
@@ -176,7 +205,7 @@ def main(argv: list[str] | None = None) -> None:
         started = time.monotonic()
         try:
             state.reload_if_changed()
-            info = tick(state, args.out)
+            info = tick(state, args.out, log_dir=args.log)
             log.info("tick %.2fs, data %.0fs old, %s buses, %s stops", info.get("tick_s", 0),
                      info.get("data_age_s", -1), info.get("buses"), info.get("stops_with_arrivals"))
         except Exception:  # keep serving: one bad snapshot must not stop the loop
