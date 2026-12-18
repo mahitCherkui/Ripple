@@ -24,11 +24,25 @@ log = logging.getLogger("ripple.parse")
 TZ = "America/Chicago"
 
 
-def iter_snapshots(raw: Path, feed: str) -> Iterator[tuple[pd.Timestamp, bytes]]:
-    for path in sorted((raw / feed).glob("*/*/*")):
+def iter_snapshots(raw: Path, feed: str, since: pd.Timestamp | None = None) -> Iterator[tuple[pd.Timestamp, bytes]]:
+    """Snapshots of one feed in time order; with `since`, only those fetched at or after it.
+
+    Folders are <UTC date>/<UTC hour>, so `since` also skips whole older folders unread.
+    """
+    if since is None:
+        paths = sorted((raw / feed).glob("*/*/*"))
+    else:
+        since = pd.Timestamp(since).tz_convert("UTC")
+        first = (since.strftime("%Y-%m-%d"), since.strftime("%H"))
+        paths = sorted(p for d in (raw / feed).glob("*/*") if (d.parent.name, d.name) >= first
+                       for p in d.iterdir())
+    since_ms = None if since is None else int(since.value // 1_000_000)
+    for path in paths:
         if path.name.endswith(".tmp"):
             continue
         ms = int(path.name.split(".")[0])
+        if since_ms is not None and ms < since_ms:
+            continue
         data = path.read_bytes()
         if path.name.endswith(".gz"):
             data = gzip.decompress(data)
@@ -42,11 +56,11 @@ def _local_date(ts: pd.Series) -> pd.Series:
 # ----------------------------------------------------------------------------- bus feeds
 
 
-def parse_vehicle_positions(raw: Path) -> pd.DataFrame:
+def parse_vehicle_positions(raw: Path, since: pd.Timestamp | None = None) -> pd.DataFrame:
     from google.transit import gtfs_realtime_pb2
 
     rows = []
-    for fetched_at, payload in iter_snapshots(raw, "vehicle_positions"):
+    for fetched_at, payload in iter_snapshots(raw, "vehicle_positions", since):
         msg = gtfs_realtime_pb2.FeedMessage()
         try:
             msg.ParseFromString(payload)
@@ -112,7 +126,7 @@ def clean_pings(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def parse_trip_updates(raw: Path) -> pd.DataFrame:
+def parse_trip_updates(raw: Path, since: pd.Timestamp | None = None) -> pd.DataFrame:
     """CapMetro's own arrival predictions: the numbers Ripple has to beat.
 
     To keep size sane we store a (trip, stop) prediction only when it changes. The
@@ -121,7 +135,7 @@ def parse_trip_updates(raw: Path) -> pd.DataFrame:
     from google.transit import gtfs_realtime_pb2
 
     rows = []
-    for fetched_at, payload in iter_snapshots(raw, "trip_updates"):
+    for fetched_at, payload in iter_snapshots(raw, "trip_updates", since):
         msg = gtfs_realtime_pb2.FeedMessage()
         try:
             msg.ParseFromString(payload)
@@ -169,10 +183,10 @@ def parse_trip_updates(raw: Path) -> pd.DataFrame:
 # ------------------------------------------------------------------- incidents & weather
 
 
-def parse_incidents(raw: Path) -> pd.DataFrame:
+def parse_incidents(raw: Path, since: pd.Timestamp | None = None) -> pd.DataFrame:
     """One row per *version* of a report, with the window in which we saw that version."""
     rows = []
-    for fetched_at, payload in iter_snapshots(raw, "incidents"):
+    for fetched_at, payload in iter_snapshots(raw, "incidents", since):
         for r in json.loads(payload):
             rows.append(
                 {
