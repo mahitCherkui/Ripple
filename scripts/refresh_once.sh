@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# One full refresh on all data recorded so far. Called by refresh_loop.sh, re-read every run.
+# Each step's duration goes to data/logs/refresh_timing.log.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+PY=.venv/bin/python
+# one refresh at a time: runs share data/lake.next and data/export/v1.next
+# (mkdir is atomic and works on macOS, which has no flock)
+LOCK=data/logs/refresh.lock
+mkdir -p data/logs
+if ! mkdir "$LOCK" 2>/dev/null; then
+  echo "another refresh is running ($LOCK exists); skipping" >&2
+  exit 0
+fi
+trap 'rmdir "$LOCK"' EXIT
+STAMP=$(date -u +%Y%m%dT%H%MZ)
+
+step() {  # step <name> <command...>: run, time it, stop the refresh on failure
+  local name=$1; shift
+  local t0=$SECONDS
+  "$@"
+  local rc=$?
+  echo "$STAMP $name $((SECONDS - t0))s rc=$rc" >> data/logs/refresh_timing.log
+  return $rc
+}
+
+rm -rf data/lake.next
+step build $PY -m pipeline.build --raw data/raw --lake data/lake.next || exit 1
+rm -rf data/lake.prev && { [ -d data/lake ] && mv data/lake data/lake.prev || true; }
+mv data/lake.next data/lake
+step score_arrivals $PY -m evaluation.score_arrivals --lake data/lake --raw data/raw --tune || exit 1
+# the ablation replays everything 5 times: once every 6 hours is enough to track it
+if [ $(( $(date -u +%H) % 6 )) -eq 0 ] || [ ! -f docs/results/arrival_ablation.json ]; then
+  step ablation $PY -m evaluation.ablation --lake data/lake --raw data/raw || exit 1
+fi
+step forecast $PY -m evaluation.score_forecast --lake data/lake || exit 1
+step impact $PY -m evaluation.impact_report --lake data/lake || exit 1
+step export $PY -m evaluation.export --lake data/lake --raw data/raw --out data/export/v1.next || exit 1
+cp docs/results/crash_impact.json data/export/v1.next/crash_impact.json
+step health $PY -m evaluation.health --raw data/raw --out data/export/v1.next/health.json || exit 1
+rm -rf data/export/v1 && mv data/export/v1.next data/export/v1
+step results $PY scripts/write_results.py
