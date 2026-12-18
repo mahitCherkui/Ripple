@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import pickle
 from pathlib import Path
 
@@ -46,8 +47,11 @@ def num(x, nd=1):
 
 
 def write(path: Path, obj) -> None:
+    """Write JSON atomically: readers see the old file or the new one, never half of one."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, separators=(",", ":"), default=str))
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(obj, separators=(",", ":"), default=str))
+    os.replace(tmp, path)
 
 
 # --------------------------------------------------------------------------- pieces
@@ -179,7 +183,8 @@ def forecasts(segments, speeds, at, usual: HistoricalAverage, out_dir: Path) -> 
     return n
 
 
-def arrivals(schedule, segments, matched, speeds, official, inc, at, model_path: Path, out_dir: Path) -> int:
+def arrivals(schedule, segments, matched, speeds, official, inc, at, model_path: Path | None, out_dir: Path,
+             predictor: ArrivalPredictor | None = None, bundle: dict | None = None) -> int:
     """Live arrivals for every stop, as of `at`.
 
     Physics model first (segment travel times), then the trained model (models/arrival_ml)
@@ -191,8 +196,9 @@ def arrivals(schedule, segments, matched, speeds, official, inc, at, model_path:
     from models.arrival import trip_pace
     from models.arrival_ml import crash_on_path
 
-    iv = intervals(matched, schedule)
-    predictor = ArrivalPredictor(schedule, segments).fit_dwell(iv)
+    # the live loop passes a predictor (dwell fit on the whole lake) and a loaded model
+    if predictor is None:
+        predictor = ArrivalPredictor(schedule, segments).fit_dwell(intervals(matched, schedule))
     on = matched[(~matched["off_route"]) & (matched["fetched_at"] <= at)]
     window = on[on["fetched_at"] > at - pd.Timedelta(minutes=12)]
     hist = {k: g.sort_values("ts") for k, g in window.groupby(["vehicle_id", "trip_id"])}
@@ -246,9 +252,10 @@ def arrivals(schedule, segments, matched, speeds, official, inc, at, model_path:
     P["low"] = pd.Series(pd.NaT, index=P.index, dtype=utc)
     P["high"] = pd.Series(pd.NaT, index=P.index, dtype=utc)
     P["model"] = "physics"
-    if model_path.exists():
+    if bundle is None and model_path is not None and model_path.exists():
         with open(model_path, "rb") as fh:
             bundle = pickle.load(fh)
+    if bundle is not None:
         ok = P["capmetro"].notna()
         if ok.any():
             ml = bundle["model"].predict(P[ok])
