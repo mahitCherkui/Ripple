@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 12 * * *"
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev,gnn,streets]"
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests (offline)
+        run: pytest -q
+      - name: Replay the committed one-hour sample end to end
+        run: |
+          python -m pipeline.build --raw data/sample/raw --lake /tmp/lake
+          python -m evaluation.score_arrivals --raw data/sample/raw --lake /tmp/lake --out /tmp/arrivals.json --model /tmp/arrival_gbm.pkl
+
+  feeds:
+    # Live feed check once a day: catches CapMetro or the city changing a feed.
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: python -m recorder.recorder --check
