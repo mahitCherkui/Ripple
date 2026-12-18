@@ -1,0 +1,17 @@
+{
+  "reports_since_2021": 297033,
+  "crash_reports_since_2021": 164793,
+  "weekday_peak_hour": 17,
+  "median_minutes_by_type": {
+    "stalled": 28.1,
+    "blocked": 30.1,
+    "hazard": 32.0,
+    "livestock": 34.5,
+    "fire": 35.9,
+    "crash hit and run": 38.0,
+    "crash": 39.8,
+    "crash injury": 55.1,
+    "crash urgent": 63.6,
+    "crash minor": 67.0
+  }
+}

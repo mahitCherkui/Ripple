@@ -1,0 +1,137 @@
+{
+  "label": "minutes from publication to leaving the city feed",
+  "split": {
+    "train": [
+      "2021-01-01",
+      "2025-07-01"
+    ],
+    "test_from": "2025-07-01"
+  },
+  "censoring": {
+    "cap_min": 720.0,
+    "censored_share_train": 0.001
+  },
+  "baseline_category_median": {
+    "n": 70275,
+    "n_events": 70232,
+    "concordance": 0.586,
+    "mae_min": 34.16,
+    "median_ae_min": 21.83,
+    "coverage_80": 0.8039,
+    "mean_width_min": 108.9
+  },
+  "random_survival_forest": {
+    "n": 70275,
+    "n_events": 70232,
+    "concordance": 0.6177,
+    "mae_min": 33.18,
+    "median_ae_min": 21.62,
+    "coverage_80": 0.8112,
+    "mean_width_min": 109.3
+  },
+  "hyperparameters": {
+    "min_samples_leaf": 40,
+    "max_features": 0.5,
+    "max_samples": 40000
+  },
+  "tuning": null,
+  "features": [
+    "cat_blocked",
+    "cat_crash",
+    "cat_crash_hit_and_run",
+    "cat_crash_injury",
+    "cat_crash_minor",
+    "cat_crash_urgent",
+    "cat_fire",
+    "cat_hazard",
+    "cat_livestock",
+    "cat_other",
+    "cat_stalled",
+    "issue_AUTO/ PED",
+    "issue_BLOCKED DRIV/ HWY",
+    "issue_COLLISION",
+    "issue_COLLISION WITH INJURY",
+    "issue_COLLISION/PRIVATE PROPERTY",
+    "issue_COLLISN/ LVNG SCN",
+    "issue_Crash Service",
+    "issue_Crash Urgent",
+    "issue_LOOSE LIVESTOCK",
+    "issue_Stalled Vehicle",
+    "issue_TRFC HAZD/ DEBRIS",
+    "issue_Traffic Hazard",
+    "issue_Traffic Impediment",
+    "issue_VEHICLE FIRE",
+    "issue_zSTALLED VEHICLE",
+    "hour_sin",
+    "hour_cos",
+    "weekend",
+    "night",
+    "lat",
+    "lon",
+    "apd",
+    "sheriff",
+    "interstate",
+    "highway",
+    "frontage",
+    "intersection",
+    "ramp",
+    "km_from_downtown",
+    "rush"
+  ],
+  "by_category": {
+    "crash": {
+      "n": 9622,
+      "baseline_mae": 24.93,
+      "survival_mae": 24.13,
+      "typical_min": 39.5
+    },
+    "crash_hit_and_run": {
+      "n": 2081,
+      "baseline_mae": 22.8,
+      "survival_mae": 22.67,
+      "typical_min": 37.6
+    },
+    "crash_injury": {
+      "n": 2295,
+      "baseline_mae": 36.24,
+      "survival_mae": 32.62,
+      "typical_min": 53.6
+    },
+    "crash_minor": {
+      "n": 7894,
+      "baseline_mae": 49.85,
+      "survival_mae": 49.34,
+      "typical_min": 69.0
+    },
+    "crash_urgent": {
+      "n": 17989,
+      "baseline_mae": 42.93,
+      "survival_mae": 42.57,
+      "typical_min": 66.6
+    },
+    "fire": {
+      "n": 387,
+      "baseline_mae": 38.99,
+      "survival_mae": 37.72,
+      "typical_min": 35.6
+    },
+    "hazard": {
+      "n": 25723,
+      "baseline_mae": 28.44,
+      "survival_mae": 26.72,
+      "typical_min": 31.7
+    },
+    "livestock": {
+      "n": 1571,
+      "baseline_mae": 30.02,
+      "survival_mae": 29.42,
+      "typical_min": 33.8
+    },
+    "stalled": {
+      "n": 2467,
+      "baseline_mae": 23.11,
+      "survival_mae": 22.97,
+      "typical_min": 28.3
+    }
+  }
+}

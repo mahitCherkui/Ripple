@@ -1,0 +1,90 @@
+{
+  "validation": "last 6 months of the training period (2025-01 to 2025-06), censored at the cut",
+  "n_estimators_during_tuning": 120,
+  "grid": [
+    {
+      "min_samples_leaf": 15,
+      "max_features": "sqrt",
+      "max_samples": 40000,
+      "concordance": 0.6254,
+      "mae_min": 34.68
+    },
+    {
+      "min_samples_leaf": 15,
+      "max_features": "sqrt",
+      "max_samples": 120000,
+      "concordance": 0.6266,
+      "mae_min": 34.62
+    },
+    {
+      "min_samples_leaf": 15,
+      "max_features": 0.5,
+      "max_samples": 40000,
+      "concordance": 0.628,
+      "mae_min": 34.56
+    },
+    {
+      "min_samples_leaf": 15,
+      "max_features": 0.5,
+      "max_samples": 120000,
+      "concordance": 0.6279,
+      "mae_min": 34.58
+    },
+    {
+      "min_samples_leaf": 40,
+      "max_features": "sqrt",
+      "max_samples": 40000,
+      "concordance": 0.6238,
+      "mae_min": 34.77
+    },
+    {
+      "min_samples_leaf": 40,
+      "max_features": "sqrt",
+      "max_samples": 120000,
+      "concordance": 0.6254,
+      "mae_min": 34.68
+    },
+    {
+      "min_samples_leaf": 40,
+      "max_features": 0.5,
+      "max_samples": 40000,
+      "concordance": 0.6266,
+      "mae_min": 34.61
+    },
+    {
+      "min_samples_leaf": 40,
+      "max_features": 0.5,
+      "max_samples": 120000,
+      "concordance": 0.6276,
+      "mae_min": 34.56
+    },
+    {
+      "min_samples_leaf": 100,
+      "max_features": "sqrt",
+      "max_samples": 40000,
+      "concordance": 0.6211,
+      "mae_min": 34.86
+    },
+    {
+      "min_samples_leaf": 100,
+      "max_features": "sqrt",
+      "max_samples": 120000,
+      "concordance": 0.6237,
+      "mae_min": 34.76
+    },
+    {
+      "min_samples_leaf": 100,
+      "max_features": 0.5,
+      "max_samples": 40000,
+      "concordance": 0.6244,
+      "mae_min": 34.71
+    },
+    {
+      "min_samples_leaf": 100,
+      "max_features": 0.5,
+      "max_samples": 120000,
+      "concordance": 0.6264,
+      "mae_min": 34.61
+    }
+  ]
+}

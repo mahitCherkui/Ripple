@@ -1,0 +1,330 @@
+{
+ "best": {
+  "learning_rate": 0.03,
+  "max_leaf_nodes": 15,
+  "min_samples_leaf": 40,
+  "l2_regularization": 0.0,
+  "max_iter": 800
+ },
+ "grid": [
+  {
+   "learning_rate": 0.03,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 40,
+   "l2_regularization": 0.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 96.28,
+   "fold_mae_s": [
+    122.1,
+    94.0,
+    72.8
+   ]
+  },
+  {
+   "learning_rate": 0.03,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 40,
+   "l2_regularization": 1.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 96.98,
+   "fold_mae_s": [
+    122.2,
+    95.8,
+    73.0
+   ]
+  },
+  {
+   "learning_rate": 0.03,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 200,
+   "l2_regularization": 0.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 96.78,
+   "fold_mae_s": [
+    123.1,
+    94.7,
+    72.6
+   ]
+  },
+  {
+   "learning_rate": 0.03,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 200,
+   "l2_regularization": 1.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 96.6,
+   "fold_mae_s": [
+    122.7,
+    94.2,
+    72.9
+   ]
+  },
+  {
+   "learning_rate": 0.03,
+   "max_leaf_nodes": 31,
+   "min_samples_leaf": 40,
+   "l2_regularization": 0.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 98.83,
+   "fold_mae_s": [
+    122.7,
+    98.6,
+    75.2
+   ]
+  },
+  {
+   "learning_rate": 0.03,
+   "max_leaf_nodes": 31,
+   "min_samples_leaf": 40,
+   "l2_regularization": 1.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 98.64,
+   "fold_mae_s": [
+    122.9,
+    99.5,
+    73.5
+   ]
+  },
+  {
+   "learning_rate": 0.03,
+   "max_leaf_nodes": 31,
+   "min_samples_leaf": 200,
+   "l2_regularization": 0.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 98.0,
+   "fold_mae_s": [
+    123.3,
+    97.3,
+    73.4
+   ]
+  },
+  {
+   "learning_rate": 0.03,
+   "max_leaf_nodes": 31,
+   "min_samples_leaf": 200,
+   "l2_regularization": 1.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 98.55,
+   "fold_mae_s": [
+    124.5,
+    97.1,
+    74.0
+   ]
+  },
+  {
+   "learning_rate": 0.03,
+   "max_leaf_nodes": 63,
+   "min_samples_leaf": 40,
+   "l2_regularization": 0.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 100.45,
+   "fold_mae_s": [
+    123.3,
+    102.7,
+    75.4
+   ]
+  },
+  {
+   "learning_rate": 0.03,
+   "max_leaf_nodes": 63,
+   "min_samples_leaf": 40,
+   "l2_regularization": 1.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 100.24,
+   "fold_mae_s": [
+    123.6,
+    102.0,
+    75.1
+   ]
+  },
+  {
+   "learning_rate": 0.03,
+   "max_leaf_nodes": 63,
+   "min_samples_leaf": 200,
+   "l2_regularization": 0.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 99.47,
+   "fold_mae_s": [
+    124.2,
+    99.4,
+    74.9
+   ]
+  },
+  {
+   "learning_rate": 0.03,
+   "max_leaf_nodes": 63,
+   "min_samples_leaf": 200,
+   "l2_regularization": 1.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 99.41,
+   "fold_mae_s": [
+    124.1,
+    99.6,
+    74.5
+   ]
+  },
+  {
+   "learning_rate": 0.08,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 40,
+   "l2_regularization": 0.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 99.28,
+   "fold_mae_s": [
+    123.6,
+    99.6,
+    74.7
+   ]
+  },
+  {
+   "learning_rate": 0.08,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 40,
+   "l2_regularization": 1.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 100.44,
+   "fold_mae_s": [
+    124.8,
+    99.3,
+    77.3
+   ]
+  },
+  {
+   "learning_rate": 0.08,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 200,
+   "l2_regularization": 0.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 99.51,
+   "fold_mae_s": [
+    124.8,
+    97.7,
+    76.0
+   ]
+  },
+  {
+   "learning_rate": 0.08,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 200,
+   "l2_regularization": 1.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 98.61,
+   "fold_mae_s": [
+    124.1,
+    97.5,
+    74.2
+   ]
+  },
+  {
+   "learning_rate": 0.08,
+   "max_leaf_nodes": 31,
+   "min_samples_leaf": 40,
+   "l2_regularization": 0.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 102.65,
+   "fold_mae_s": [
+    124.9,
+    105.0,
+    78.0
+   ]
+  },
+  {
+   "learning_rate": 0.08,
+   "max_leaf_nodes": 31,
+   "min_samples_leaf": 40,
+   "l2_regularization": 1.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 101.98,
+   "fold_mae_s": [
+    125.2,
+    102.8,
+    78.0
+   ]
+  },
+  {
+   "learning_rate": 0.08,
+   "max_leaf_nodes": 31,
+   "min_samples_leaf": 200,
+   "l2_regularization": 0.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 100.9,
+   "fold_mae_s": [
+    125.3,
+    100.9,
+    76.6
+   ]
+  },
+  {
+   "learning_rate": 0.08,
+   "max_leaf_nodes": 31,
+   "min_samples_leaf": 200,
+   "l2_regularization": 1.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 100.31,
+   "fold_mae_s": [
+    125.3,
+    100.1,
+    75.6
+   ]
+  },
+  {
+   "learning_rate": 0.08,
+   "max_leaf_nodes": 63,
+   "min_samples_leaf": 40,
+   "l2_regularization": 0.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 102.0,
+   "fold_mae_s": [
+    124.5,
+    102.7,
+    78.7
+   ]
+  },
+  {
+   "learning_rate": 0.08,
+   "max_leaf_nodes": 63,
+   "min_samples_leaf": 40,
+   "l2_regularization": 1.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 102.09,
+   "fold_mae_s": [
+    124.5,
+    103.4,
+    78.3
+   ]
+  },
+  {
+   "learning_rate": 0.08,
+   "max_leaf_nodes": 63,
+   "min_samples_leaf": 200,
+   "l2_regularization": 0.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 101.48,
+   "fold_mae_s": [
+    125.5,
+    102.4,
+    76.6
+   ]
+  },
+  {
+   "learning_rate": 0.08,
+   "max_leaf_nodes": 63,
+   "min_samples_leaf": 200,
+   "l2_regularization": 1.0,
+   "max_iter": 800,
+   "walk_forward_mae_s": 101.61,
+   "fold_mae_s": [
+    126.0,
+    101.8,
+    77.1
+   ]
+  }
+ ],
+ "method": "walk-forward: 3 folds inside the fit period (first 75% of training), each fit on outcomes before t_k and scored on the next 30 min; the test period is never used for selection",
+ "test_check": {
+  "default_old_mae_s": 139.6,
+  "tuned_mae_s": 137.6,
+  "capmetro_mae_s": 155.4,
+  "data": "first ~5 h of recording, 2026-12-17/18"
+ }
+}

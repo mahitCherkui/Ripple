@@ -1,0 +1,117 @@
+{
+  "full (recent speeds + dwell)": {
+    "ripple": {
+      "n": 39244,
+      "mae_s": 134.3,
+      "median_ae_s": 87.5,
+      "p90_ae_s": 302.7,
+      "bias_s": -34.9
+    },
+    "capmetro": {
+      "n": 39244,
+      "mae_s": 116.4,
+      "median_ae_s": 82.2,
+      "p90_ae_s": 260.7,
+      "bias_s": -80.9
+    },
+    "by_horizon_mae_s": {
+      "0": 48.3,
+      "5": 89.6,
+      "10": 143.8,
+      "20": 215.8,
+      "30": 282.3
+    }
+  },
+  "no recent speeds (timetable only)": {
+    "ripple": {
+      "n": 39244,
+      "mae_s": 132.6,
+      "median_ae_s": 86.1,
+      "p90_ae_s": 297.4,
+      "bias_s": -57.3
+    },
+    "capmetro": {
+      "n": 39244,
+      "mae_s": 116.4,
+      "median_ae_s": 82.2,
+      "p90_ae_s": 260.7,
+      "bias_s": -80.9
+    },
+    "by_horizon_mae_s": {
+      "0": 47.3,
+      "5": 87.9,
+      "10": 137.5,
+      "20": 212.9,
+      "30": 309.8
+    }
+  },
+  "no dwell": {
+    "ripple": {
+      "n": 39244,
+      "mae_s": 133.3,
+      "median_ae_s": 86.7,
+      "p90_ae_s": 302.9,
+      "bias_s": -54.5
+    },
+    "capmetro": {
+      "n": 39244,
+      "mae_s": 116.4,
+      "median_ae_s": 82.2,
+      "p90_ae_s": 260.7,
+      "bias_s": -80.9
+    },
+    "by_horizon_mae_s": {
+      "0": 47.2,
+      "5": 87.1,
+      "10": 140.2,
+      "20": 216.0,
+      "30": 298.3
+    }
+  },
+  "plus trip pace": {
+    "ripple": {
+      "n": 38973,
+      "mae_s": 215.1,
+      "median_ae_s": 124.9,
+      "p90_ae_s": 538.2,
+      "bias_s": 69.6
+    },
+    "capmetro": {
+      "n": 38973,
+      "mae_s": 116.2,
+      "median_ae_s": 82.0,
+      "p90_ae_s": 260.6,
+      "bias_s": -81.4
+    },
+    "by_horizon_mae_s": {
+      "0": 67.1,
+      "5": 137.9,
+      "10": 238.7,
+      "20": 363.5,
+      "30": 418.5
+    }
+  },
+  "timetable x trip pace": {
+    "ripple": {
+      "n": 38910,
+      "mae_s": 222.3,
+      "median_ae_s": 126.6,
+      "p90_ae_s": 560.1,
+      "bias_s": 57.7
+    },
+    "capmetro": {
+      "n": 38910,
+      "mae_s": 116.2,
+      "median_ae_s": 81.9,
+      "p90_ae_s": 260.7,
+      "bias_s": -81.6
+    },
+    "by_horizon_mae_s": {
+      "0": 67.5,
+      "5": 140.6,
+      "10": 247.8,
+      "20": 375.5,
+      "30": 451.0
+    }
+  }
+}

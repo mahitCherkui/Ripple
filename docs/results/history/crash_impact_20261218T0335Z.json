@@ -1,0 +1,876 @@
+{
+  "data_span_utc": [
+    "2026-12-17 22:45:00+00:00",
+    "2026-12-18 03:30:00+00:00"
+  ],
+  "incidents_seen": 81,
+  "measured": 5,
+  "ranking_by_bus_minutes_lost": [
+    {
+      "incident_id": "3CA192BD7558780793444F73366C58D60C9D7775_1797555379_traffic_incident",
+      "issue": "Crash Service",
+      "address": "E 5th St / E Cesar Chavez St",
+      "start": "2026-12-18 00:56:19+00:00",
+      "end": "2026-12-18 02:26:19+00:00",
+      "segments_near": 8,
+      "status": "measured",
+      "bus_minutes_lost": 3.3,
+      "range": [
+        -4.1,
+        15.2
+      ],
+      "segments": [
+        {
+          "segment_id": "12101:-32566:0",
+          "bus_minutes_lost": 2.16,
+          "mean_gap_mph": -4.09,
+          "pre_fit_rmse_mph": 1.02,
+          "donors": 20
+        },
+        {
+          "segment_id": "12101:-32566:2",
+          "bus_minutes_lost": 0.55,
+          "mean_gap_mph": 0.14,
+          "pre_fit_rmse_mph": 0.16,
+          "donors": 20
+        },
+        {
+          "segment_id": "12101:-32566:3",
+          "bus_minutes_lost": 0.43,
+          "mean_gap_mph": -1.15,
+          "pre_fit_rmse_mph": 0.18,
+          "donors": 20
+        },
+        {
+          "segment_id": "12101:-32566:1",
+          "bus_minutes_lost": 0.15,
+          "mean_gap_mph": -0.19,
+          "pre_fit_rmse_mph": 0.01,
+          "donors": 20
+        }
+      ]
+    },
+    {
+      "incident_id": "31E32558FDF2ACFA6E47AFEFA271580600D36202_1797557740_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "0 N Ih 35 Sb To Parmer Ramp",
+      "start": "2026-12-18 01:35:40+00:00",
+      "end": "2026-12-18 03:05:40+00:00",
+      "segments_near": 1,
+      "status": "measured",
+      "bus_minutes_lost": -0.0,
+      "range": [
+        -10.5,
+        1.5
+      ],
+      "segments": [
+        {
+          "segment_id": "12168:-32558:3",
+          "bus_minutes_lost": -0.0,
+          "mean_gap_mph": -0.78,
+          "pre_fit_rmse_mph": 0.18,
+          "donors": 20
+        }
+      ]
+    },
+    {
+      "incident_id": "2F70E239C7A5D80384275BE451075E4CB7125E9E_1797555274_traffic_incident",
+      "issue": "Crash Service",
+      "address": "0 N Ih 35 Sb To E 49th St Ramp",
+      "start": "2026-12-18 00:54:34+00:00",
+      "end": "2026-12-18 02:24:34+00:00",
+      "segments_near": 4,
+      "status": "measured",
+      "bus_minutes_lost": -1.0,
+      "range": [
+        -2.8,
+        1.7
+      ],
+      "segments": [
+        {
+          "segment_id": "12124:-32570:3",
+          "bus_minutes_lost": -1.04,
+          "mean_gap_mph": 10.37,
+          "pre_fit_rmse_mph": 0.0,
+          "donors": 20
+        }
+      ]
+    },
+    {
+      "incident_id": "4F221EE9A76B15F3F2737E7344CA4453902FB586_1797558452_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "1300-1350 E Riverside Dr",
+      "start": "2026-12-18 01:47:32+00:00",
+      "end": "2026-12-18 03:17:32+00:00",
+      "segments_near": 7,
+      "status": "measured",
+      "bus_minutes_lost": -1.6,
+      "range": [
+        -11.8,
+        3.1
+      ],
+      "segments": [
+        {
+          "segment_id": "12099:-32578:0",
+          "bus_minutes_lost": -0.02,
+          "mean_gap_mph": 0.67,
+          "pre_fit_rmse_mph": 1.0,
+          "donors": 20
+        },
+        {
+          "segment_id": "12099:-32578:2",
+          "bus_minutes_lost": -0.08,
+          "mean_gap_mph": 0.23,
+          "pre_fit_rmse_mph": 0.04,
+          "donors": 20
+        },
+        {
+          "segment_id": "12099:-32579:2",
+          "bus_minutes_lost": -1.45,
+          "mean_gap_mph": 2.49,
+          "pre_fit_rmse_mph": 0.01,
+          "donors": 20
+        }
+      ]
+    },
+    {
+      "incident_id": "7C7B84EEAEC18233E982D101637AB2A4033C6FB0_1797560119_traffic_incident",
+      "issue": "Crash Service",
+      "address": "2101 W BEN WHITE BLVD SVRD EB",
+      "start": "2026-12-18 02:15:19+00:00",
+      "end": "2026-12-18 03:30:00+00:00",
+      "segments_near": 11,
+      "status": "measured",
+      "bus_minutes_lost": -2.9,
+      "range": [
+        -101.0,
+        40.7
+      ],
+      "segments": [
+        {
+          "segment_id": "12093:-32597:3",
+          "bus_minutes_lost": 0.57,
+          "mean_gap_mph": -9.95,
+          "pre_fit_rmse_mph": 14.74,
+          "donors": 20
+        },
+        {
+          "segment_id": "12092:-32598:2",
+          "bus_minutes_lost": 0.02,
+          "mean_gap_mph": -0.51,
+          "pre_fit_rmse_mph": 0.0,
+          "donors": 20
+        },
+        {
+          "segment_id": "12092:-32597:0",
+          "bus_minutes_lost": 0.01,
+          "mean_gap_mph": 0.19,
+          "pre_fit_rmse_mph": 0.25,
+          "donors": 20
+        },
+        {
+          "segment_id": "12092:-32596:0",
+          "bus_minutes_lost": -0.07,
+          "mean_gap_mph": -1.51,
+          "pre_fit_rmse_mph": 4.69,
+          "donors": 20
+        },
+        {
+          "segment_id": "12093:-32597:2",
+          "bus_minutes_lost": -3.45,
+          "mean_gap_mph": 1.96,
+          "pre_fit_rmse_mph": 0.01,
+          "donors": 20
+        }
+      ]
+    }
+  ],
+  "not_measured": [
+    {
+      "incident_id": "02161A52F79B14CA0632CEFCB8CD025C2DE5ED0C_1797543496_traffic_incident",
+      "issue": "COLLISION",
+      "address": "1100-1632 E Slaughter Ln",
+      "start": "2026-12-17 21:38:16+00:00",
+      "end": "2026-12-17 23:08:16+00:00",
+      "segments_near": 3,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "02CE1EA5906B8DA6A9BB82F1319CC83C99ED91E9_1797553236_traffic_incident",
+      "issue": "LOOSE LIVESTOCK",
+      "address": "9600-10205 N Fm 973 Rd",
+      "start": "2026-12-18 00:20:36+00:00",
+      "end": "2026-12-18 01:50:36+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "05FA2DE99C48086B28D6E7A491A75F6F313AF79D_1797553876_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "Dessau Rd / E Howard Ln",
+      "start": "2026-12-18 00:31:16+00:00",
+      "end": "2026-12-18 02:01:16+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "06BC6A372C0484BD4C62494038CAC7C4C62035DF_1797547595_traffic_incident",
+      "issue": "COLLISN/ LVNG SCN",
+      "address": "24216-24449 W SH 71",
+      "start": "2026-12-17 22:46:35+00:00",
+      "end": "2026-12-18 00:16:35+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "06FEB73BDE5AA9B2A2601EE29F9B818B59114B9C_1797550594_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "Menchaca Rd / S Lamar Blvd",
+      "start": "2026-12-17 23:36:34+00:00",
+      "end": "2026-12-18 01:06:34+00:00",
+      "segments_near": 8,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "070DAFCB55881E67B7FCE04CFB94FAA33639B865_1797552254_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "116-228 E Slaughter Ln",
+      "start": "2026-12-18 00:04:14+00:00",
+      "end": "2026-12-18 01:34:14+00:00",
+      "segments_near": 5,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "08E13D6D910F8F4B334B0C59104105E88B52CDB5_1797555617_traffic_incident",
+      "issue": "COLLISION",
+      "address": "15303 MARSHA ST",
+      "start": "2026-12-18 01:00:17+00:00",
+      "end": "2026-12-18 02:30:17+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "0C6C6202E87A7DF9FC1CF44B4ADE2F311CB5AC62_1797548649_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "Eastcrest Dr / E St Johns Ave",
+      "start": "2026-12-17 23:04:09+00:00",
+      "end": "2026-12-18 00:34:09+00:00",
+      "segments_near": 4,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "115131211F2F47272A27CF064775D461D3EF66E6_1797548650_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "Pascal Ln / N Capital Of Texas Hwy Nb",
+      "start": "2026-12-17 23:04:10+00:00",
+      "end": "2026-12-18 00:34:10+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "1158E006B9E3C21DE43C05B80711D379AE3EE7E9_1797544783_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "5900-6500 N Mopac Expy Sb",
+      "start": "2026-12-17 21:59:43+00:00",
+      "end": "2026-12-17 23:29:43+00:00",
+      "segments_near": 6,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "1205A6FDA6A91E671E94C3BDD4DFDA18A76CE36C_1797540558_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "7200-7639 N Mopac Expy Nb",
+      "start": "2026-12-17 20:49:18+00:00",
+      "end": "2026-12-17 22:19:18+00:00",
+      "segments_near": 2,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "1533AD56150B32637090BE48AF8EEF374BDE71E4_1797542349_traffic_incident",
+      "issue": "COLLISION",
+      "address": "15300-15651 N FM 973 RD",
+      "start": "2026-12-17 21:19:09+00:00",
+      "end": "2026-12-17 22:49:09+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "16DA813BD551FF6880E9C1BF6CEB03103EF69DB4_1797552116_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "Mesa Dr / Far West Blvd",
+      "start": "2026-12-18 00:01:56+00:00",
+      "end": "2026-12-18 01:31:56+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "17CC4EFA7BF7D9E63C99683DD9D8F53590B8FBF5_1797552822_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "W 11th St / Lavaca St",
+      "start": "2026-12-18 00:13:42+00:00",
+      "end": "2026-12-18 01:43:42+00:00",
+      "segments_near": 4,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "183723726A927563AD46963F2138CC147D04CEA0_1797551535_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "2644-2799 W 45TH ST",
+      "start": "2026-12-17 23:52:15+00:00",
+      "end": "2026-12-18 01:22:15+00:00",
+      "segments_near": 2,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "1ACA10E6BE3C35E6F996E85821BC8B1F358D9565_1797545208_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "9401-9525 E Parmer Ln",
+      "start": "2026-12-17 22:06:48+00:00",
+      "end": "2026-12-17 23:36:48+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "1C650AB87DA40A1E1A463B66C81988D290D69018_1797540343_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "9100 Research Blvd Nb",
+      "start": "2026-12-17 20:45:43+00:00",
+      "end": "2026-12-17 22:15:43+00:00",
+      "segments_near": 1,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "1C650AB87DA40A1E1A463B66C81988D290D69018_1797564561_traffic_incident",
+      "issue": "COLLISION",
+      "address": "21400-BLK JAKES HILL RD",
+      "start": "2026-12-18 03:29:21+00:00",
+      "end": "2026-12-18 03:30:00+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "1F84839EE29222E0274CCB8451BF08D29CA7BE7E_1797546697_traffic_incident",
+      "issue": "COLLISION",
+      "address": "W Sh 71 / Cross Town Pkwy",
+      "start": "2026-12-17 22:31:37+00:00",
+      "end": "2026-12-18 00:01:37+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "218CEC711F1757FE04A78ACFC8CCE94630BAA52E_1797543718_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "CAMERON RD / E PARMER LN",
+      "start": "2026-12-17 21:41:58+00:00",
+      "end": "2026-12-17 23:11:58+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "233393C4B1323936F055066EC565931ADF738732_1797559188_traffic_incident",
+      "issue": "COLLISION WITH INJURY",
+      "address": "10193-10257 E US 290 HWY EB",
+      "start": "2026-12-18 01:59:48+00:00",
+      "end": "2026-12-18 03:29:48+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "259D7030971F60371D67B764FFEECCD0FD050080_1797540238_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "800-842 Rutherford Ln",
+      "start": "2026-12-17 20:43:58+00:00",
+      "end": "2026-12-17 22:13:58+00:00",
+      "segments_near": 5,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "2E5A616A2CB3B91852EAFE6C9F29C186CC2EFD2E_1797555964_traffic_incident",
+      "issue": "Crash Service",
+      "address": "5740 N Ih 35 Svrd Sb",
+      "start": "2026-12-18 01:06:04+00:00",
+      "end": "2026-12-18 02:36:04+00:00",
+      "segments_near": 3,
+      "status": "no segment had enough donor streets or bus coverage"
+    },
+    {
+      "incident_id": "3433C310742F1C73C2CD2622BFC3CFB7C6D25350_1797539813_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "W 45th St / Bull Creek Rd",
+      "start": "2026-12-17 20:36:53+00:00",
+      "end": "2026-12-17 22:06:53+00:00",
+      "segments_near": 3,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "3433C310742F1C73C2CD2622BFC3CFB7C6D25350_1797563862_traffic_incident",
+      "issue": "COLLISION",
+      "address": "PARKER DR",
+      "start": "2026-12-18 03:17:42+00:00",
+      "end": "2026-12-18 03:30:00+00:00",
+      "segments_near": 2,
+      "status": "no segment had enough donor streets or bus coverage"
+    },
+    {
+      "incident_id": "3C19EB2961D9D449E857615C28AA47615562BC87_1797553205_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "Redd St / Menchaca Rd",
+      "start": "2026-12-18 00:20:05+00:00",
+      "end": "2026-12-18 01:50:05+00:00",
+      "segments_near": 5,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "3DF20AD9D649B34D5986F1AB1A82FA77830A3D14_1797547309_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "S 1st St / W Annie St",
+      "start": "2026-12-17 22:41:49+00:00",
+      "end": "2026-12-18 00:11:49+00:00",
+      "segments_near": 3,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "4B3DD95E69E77EFEAA3844FD6F6F6FFC5C3BD3F1_1797556318_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "8300-9029 Tuscany Way",
+      "start": "2026-12-18 01:11:58+00:00",
+      "end": "2026-12-18 02:41:58+00:00",
+      "segments_near": 3,
+      "status": "no segment had enough donor streets or bus coverage"
+    },
+    {
+      "incident_id": "4E90091068533B241B2634A3599D34ABCA4C11AF_1797532506_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "CAMERON RD / CAMINO LA COSTA",
+      "start": "2026-12-17 18:35:06+00:00",
+      "end": "2026-12-17 20:05:06+00:00",
+      "segments_near": 5,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "5410535EBA45BDD70048C12AE294F3CAEDDBE6CA_1797551741_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "600-617 W 2nd St",
+      "start": "2026-12-17 23:55:41+00:00",
+      "end": "2026-12-18 01:25:41+00:00",
+      "segments_near": 5,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "57F65C30B490154C57284B8041B201206D440751_1797549522_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "5300-5303 Walnut Grove Dr",
+      "start": "2026-12-17 23:18:42+00:00",
+      "end": "2026-12-18 00:48:42+00:00",
+      "segments_near": 2,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "589426A8623F4C5968A9221251D565E029D102B9_1797546896_traffic_incident",
+      "issue": "Crash Service",
+      "address": "3601 W William Cannon Dr",
+      "start": "2026-12-17 22:34:56+00:00",
+      "end": "2026-12-18 00:04:56+00:00",
+      "segments_near": 3,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "59DC237DF3D441B6D490394E32CD6A41B3358D2F_1797542954_traffic_incident",
+      "issue": "COLLISION",
+      "address": "10200-10208 N Fm 620 Rd",
+      "start": "2026-12-17 21:29:14+00:00",
+      "end": "2026-12-17 22:59:14+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "5A475AA62E49E59017B1FF7A402B92A8DC8D4A41_1797544600_traffic_incident",
+      "issue": "COLLISION",
+      "address": "14300-14311 N Fm 973 Rd",
+      "start": "2026-12-17 21:56:40+00:00",
+      "end": "2026-12-17 23:26:40+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "5C82821CE203B916B7D33378F9E30009649E9E90_1797539922_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "400-417 San Jacinto Blvd",
+      "start": "2026-12-17 20:38:42+00:00",
+      "end": "2026-12-17 22:08:42+00:00",
+      "segments_near": 6,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "64FDF750523380C3B4B5F7C242014FC3C2EE0777_1797549441_traffic_incident",
+      "issue": "BLOCKED DRIV/ HWY",
+      "address": "10700 Genome Dr",
+      "start": "2026-12-17 23:17:21+00:00",
+      "end": "2026-12-18 00:47:21+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "6DCD893290A7BAAAE34612719B32E34651AAB157_1797538124_traffic_incident",
+      "issue": "COLLISION WITH INJURY",
+      "address": "13000-13149 Manor Crossing Blvd",
+      "start": "2026-12-17 20:08:44+00:00",
+      "end": "2026-12-17 21:38:44+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "73CA0CCD6FF3D0CA58884DEAAAD9E042EC048A8F_1797557265_traffic_incident",
+      "issue": "COLLISN/ LVNG SCN",
+      "address": "9616-10449 BURKLUND FARMS RD",
+      "start": "2026-12-18 01:27:45+00:00",
+      "end": "2026-12-18 02:57:45+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "76649921C3D3910320E24E39569D4F3776760A55_1797538691_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "Dallas Dr / Los Indios Trl",
+      "start": "2026-12-17 20:18:11+00:00",
+      "end": "2026-12-17 21:48:11+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "789EF3D6E1196152C1E7CCADC639C306254A305E_1797554364_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "10900 Research Blvd Svrd Sb",
+      "start": "2026-12-18 00:39:24+00:00",
+      "end": "2026-12-18 02:09:24+00:00",
+      "segments_near": 6,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "7EC095E7D78531BA4A92CC1F465804BBFB0472C8_1797540173_traffic_incident",
+      "issue": "COLLISION",
+      "address": "N FM 973 RD / SHADOWGLEN TRCE",
+      "start": "2026-12-17 20:42:53+00:00",
+      "end": "2026-12-17 22:12:53+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "89D3B75BB5932F10D25B5852A9902DA26C3DF11A_1797548017_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "W SLAUGHTER LN / ALICE MAE LN",
+      "start": "2026-12-17 22:53:37+00:00",
+      "end": "2026-12-18 00:23:37+00:00",
+      "segments_near": 4,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "8A86DDED0BD3C411655008D1F7320E103B30B513_1797539993_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "Fernwood Rd / Airport Nb To Ih 35 Sv Nb Ramp",
+      "start": "2026-12-17 20:39:53+00:00",
+      "end": "2026-12-17 22:09:53+00:00",
+      "segments_near": 4,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "8A8EC485492BB9442E4988518BBF5B62ED8501A1_1797552150_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "12811-13031 N Fm 620 Rd Nb",
+      "start": "2026-12-18 00:02:30+00:00",
+      "end": "2026-12-18 01:32:30+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "91A0461DA8536C97056D3B86390D0BDD472CA52B_1797545329_traffic_incident",
+      "issue": "COLLISION",
+      "address": "200-217 S LEXINGTON ST",
+      "start": "2026-12-17 22:08:49+00:00",
+      "end": "2026-12-17 23:38:49+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "9356DBEE19C30AE392EE87EEAF807E175295E24F_1797547496_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "14301-14635 N 183A HWY SVRD NB",
+      "start": "2026-12-17 22:44:56+00:00",
+      "end": "2026-12-18 00:14:56+00:00",
+      "segments_near": 2,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "9CB40392AAFD5B7A843D961C3628711D85FF5953_1797544385_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "12030 Dessau Rd",
+      "start": "2026-12-17 21:53:05+00:00",
+      "end": "2026-12-17 23:23:05+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "9D634E9D726305D5B9A7D2E527F6C49DD3603F4F_1797538509_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "7200 Blessing Ave",
+      "start": "2026-12-17 20:15:09+00:00",
+      "end": "2026-12-17 21:45:09+00:00",
+      "segments_near": 2,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "A2CA91D818D65BF9241C972699CE78FB5F46E993_1797557405_traffic_incident",
+      "issue": "BLOCKED DRIV/ HWY",
+      "address": "13817 Abraham Lincoln St",
+      "start": "2026-12-18 01:30:05+00:00",
+      "end": "2026-12-18 03:00:05+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "A6FB51F36210FA55A23ACA9E4C8C3F346506A42A_1797542002_traffic_incident",
+      "issue": "TRFC HAZD/ DEBRIS",
+      "address": "E US 290 HWY SVRD WB / GILES LN",
+      "start": "2026-12-17 21:13:22+00:00",
+      "end": "2026-12-17 22:43:22+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "AC1AB23D6288711BE64A25BF13432BAF1E60B2BD_1797561385_traffic_incident",
+      "issue": "Crash Service",
+      "address": "3500 E Yager Ln",
+      "start": "2026-12-18 02:36:25+00:00",
+      "end": "2026-12-18 03:30:00+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "AF2700D32E70E9F6D67533F9CC73BF0AF423DC31_1797553957_traffic_incident",
+      "issue": "COLLISION WITH INJURY",
+      "address": "19140 Colorado Sand Dr",
+      "start": "2026-12-18 00:32:37+00:00",
+      "end": "2026-12-18 02:02:37+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "AFAB49F6867BEE0F1A854B04D73CF2605CC29593_1797537550_traffic_incident",
+      "issue": "COLLISION",
+      "address": "4900-5199 Fm 1327 Rd",
+      "start": "2026-12-17 19:59:10+00:00",
+      "end": "2026-12-17 21:29:10+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "B166110F8D4E8A62FDD04652081356ECA6409A84_1797544174_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "899 W BRAKER LN",
+      "start": "2026-12-17 21:49:34+00:00",
+      "end": "2026-12-17 23:19:34+00:00",
+      "segments_near": 5,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "B4D94AD4BA566CAFF6A702ADEB39E76A43484364_1797545745_traffic_incident",
+      "issue": "TRFC HAZD/ DEBRIS",
+      "address": "Thomas Springs Rd / Circle Dr",
+      "start": "2026-12-17 22:15:45+00:00",
+      "end": "2026-12-17 23:45:45+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "B7553C6080F116F0115B1F080E03484B98292D8B_1797558056_traffic_incident",
+      "issue": "Stalled Vehicle",
+      "address": "12000-blk N Ih 35 Svrd Nb",
+      "start": "2026-12-18 01:40:56+00:00",
+      "end": "2026-12-18 03:10:56+00:00",
+      "segments_near": 1,
+      "status": "no segment had enough donor streets or bus coverage"
+    },
+    {
+      "incident_id": "B77FB0E4F8C1AE7D38D10A6C3333722CBA42B1AB_1797553346_traffic_incident",
+      "issue": "Crash Service",
+      "address": "12007-12205 Research Blvd Svrd Nb",
+      "start": "2026-12-18 00:22:26+00:00",
+      "end": "2026-12-18 01:52:26+00:00",
+      "segments_near": 4,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "BAB750C63A16012FE1E06FD51C0F4954FB54B098_1797553809_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "Research Blvd Svrd Sb / N Lamar Blvd Svrd Sb",
+      "start": "2026-12-18 00:30:09+00:00",
+      "end": "2026-12-18 02:00:09+00:00",
+      "segments_near": 6,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "C815C1EA05A0C9CD15BAF385FB76353EFDE3E50C_1797535286_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "10600 N Ih 35 Sb",
+      "start": "2026-12-17 19:21:26+00:00",
+      "end": "2026-12-17 20:51:26+00:00",
+      "segments_near": 2,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "CA59BCD3DA4DAAC52F3FCFDC0AB963F65CF421BC_1797557014_traffic_incident",
+      "issue": "Crash Service",
+      "address": "1424-1440 W Wells Branch Pkwy",
+      "start": "2026-12-18 01:23:34+00:00",
+      "end": "2026-12-18 02:53:34+00:00",
+      "segments_near": 4,
+      "status": "no segment had enough donor streets or bus coverage"
+    },
+    {
+      "incident_id": "D2B77EBA190F0947FEC6F4EA390E31488AE19D61_1797541678_traffic_incident",
+      "issue": "TRFC HAZD/ DEBRIS",
+      "address": "1516-1898 S FM 620 RD",
+      "start": "2026-12-17 21:07:58+00:00",
+      "end": "2026-12-17 22:37:58+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "D822D5E352F5656B3D88B24CD633DB40CB4A6F92_1797549089_traffic_incident",
+      "issue": "COLLISION",
+      "address": "15500-15725 E US 290 HWY EB",
+      "start": "2026-12-17 23:11:29+00:00",
+      "end": "2026-12-18 00:41:29+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "D91149F7FF51BE92003E0BDA07CFD0FC2B514AFF_1797546151_traffic_incident",
+      "issue": "Crash Service",
+      "address": "5555 N Lamar Blvd",
+      "start": "2026-12-17 22:22:31+00:00",
+      "end": "2026-12-17 23:52:31+00:00",
+      "segments_near": 8,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "DC543D2ABBB092D676B4E412354E0D2E0D7BF91B_1797553211_traffic_incident",
+      "issue": "Crash Service",
+      "address": "2707 S Ih 35 Svrd Nb",
+      "start": "2026-12-18 00:20:11+00:00",
+      "end": "2026-12-18 01:50:11+00:00",
+      "segments_near": 1,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "DC6034999593E7BA209A8125ACE188ECCB0790C4_1797536948_traffic_incident",
+      "issue": "COLLISION",
+      "address": "Fm 969 Rd / Decker Creek Dr",
+      "start": "2026-12-17 19:49:08+00:00",
+      "end": "2026-12-17 21:19:08+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "DE7086705D37E33FB281DE6BCCAC20E203C576BE_1797554002_traffic_incident",
+      "issue": "COLLISION",
+      "address": "20100-20709 ED ACKLIN RD",
+      "start": "2026-12-18 00:33:22+00:00",
+      "end": "2026-12-18 02:03:22+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "DE86CC3F60A4A0F9AE1596B865AE93E39C12D4B9_1797552948_traffic_incident",
+      "issue": "COLLISION",
+      "address": "6300-6326 THOMAS SPRINGS RD",
+      "start": "2026-12-18 00:15:48+00:00",
+      "end": "2026-12-18 01:45:48+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "E0837D45B42D05C84938A39FDE34641FF3BC328D_1797554924_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "7000-7096 E Braker Ln",
+      "start": "2026-12-18 00:48:44+00:00",
+      "end": "2026-12-18 02:18:44+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "E114DE9E4C8A8B219BB3452D9EAF7754F354C56E_1797562009_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "9504-9511 Marlborough Dr",
+      "start": "2026-12-18 02:46:49+00:00",
+      "end": "2026-12-18 03:30:00+00:00",
+      "segments_near": 2,
+      "status": "no segment had enough donor streets or bus coverage"
+    },
+    {
+      "incident_id": "E191806F057D4764D052354C3DC525868B91D707_1797546642_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "6903-6912 S 1st St",
+      "start": "2026-12-17 22:30:42+00:00",
+      "end": "2026-12-18 00:00:42+00:00",
+      "segments_near": 4,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "E2FE2412EE50468A9D4867976FF86FD792AE55EE_1797546498_traffic_incident",
+      "issue": "TRFC HAZD/ DEBRIS",
+      "address": "12820-13038 KIMBRO RD",
+      "start": "2026-12-17 22:28:18+00:00",
+      "end": "2026-12-17 23:58:18+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "F4135B99ABD31C4D8F572A3D8CDA405E5EE86B62_1797546979_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "4100-4150 S Congress Ave",
+      "start": "2026-12-17 22:36:19+00:00",
+      "end": "2026-12-18 00:06:19+00:00",
+      "segments_near": 9,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "F673929B7AE05128DD473C556386A7B585483947_1797552265_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "N Lamar Blvd / W 24th St",
+      "start": "2026-12-18 00:04:25+00:00",
+      "end": "2026-12-18 01:34:25+00:00",
+      "segments_near": 2,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "F971BD2CEB1CA67127B574C0C2BCA9B64EC0A25A_1797549386_traffic_incident",
+      "issue": "Traffic Hazard",
+      "address": "1500-1519 S Ih 35 Svrd Nb",
+      "start": "2026-12-17 23:16:26+00:00",
+      "end": "2026-12-18 00:46:26+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    },
+    {
+      "incident_id": "FE9A7F71D2BCDCA192CBC99645A4B67A9800A37F_1797532847_traffic_incident",
+      "issue": "Crash Service",
+      "address": "5701 E MARTIN LUTHER KING JR BLVD",
+      "start": "2026-12-17 18:40:47+00:00",
+      "end": "2026-12-17 20:10:47+00:00",
+      "segments_near": 5,
+      "status": "less than 2 h of recording before the crash"
+    },
+    {
+      "incident_id": "FF33A8F10515011CBA0D191AE58F7F9A4DD7A3E1_1797555918_traffic_incident",
+      "issue": "Crash Urgent",
+      "address": "Mesa Dr / Far West Blvd",
+      "start": "2026-12-18 01:05:18+00:00",
+      "end": "2026-12-18 02:35:18+00:00",
+      "segments_near": 0,
+      "status": "no bus segment within 250 m"
+    }
+  ],
+  "unit": "street cell (~280 m x direction, all routes pooled); segment_id fields hold cell ids",
+  "method": "synthetic control on 15-min blocks (donors >= 1 mile away, 2 h pre-window), placebo-in-space range"
+}

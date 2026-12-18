@@ -1,0 +1,54 @@
+{
+  "unit": "mph (mean absolute error)",
+  "data_span_utc": [
+    "2026-12-17 22:45:00+00:00",
+    "2026-12-18 00:30:00+00:00"
+  ],
+  "test_from": "2026-12-17 23:45:00+00:00",
+  "blend_weight_on_persistence": {
+    "15": 0.0
+  },
+  "by_horizon": {
+    "15": {
+      "n": 1463,
+      "persistence": 6.57,
+      "historical": 6.62,
+      "blend": 6.62
+    },
+    "30": {
+      "n": 757,
+      "persistence": 6.62,
+      "historical": 6.42,
+      "blend": 6.27
+    }
+  },
+  "by_horizon_fresh": {
+    "15": {
+      "n": 510,
+      "persistence": 6.3,
+      "historical": 6.61,
+      "blend": 6.61
+    },
+    "30": {
+      "n": 200,
+      "persistence": 6.75,
+      "historical": 6.54,
+      "blend": 6.19
+    }
+  },
+  "by_horizon_stale": {
+    "15": {
+      "n": 953,
+      "persistence": 6.72,
+      "historical": 6.63,
+      "blend": 6.63
+    },
+    "30": {
+      "n": 557,
+      "persistence": 6.58,
+      "historical": 6.37,
+      "blend": 6.3
+    }
+  },
+  "note": "Austin speeds come from bus GPS; most segments have no bus most of the time, so 'stale' rows are the realistic hard case. Needs days of data to be meaningful."
+}
