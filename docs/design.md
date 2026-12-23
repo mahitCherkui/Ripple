@@ -105,6 +105,42 @@ usual speeds) whenever the hourly run replaces them. Both loops take the same mk
 name and renamed, so the website never reads a half-written file or a half-swapped set. The
 hourly swap keeps the live `arrivals/` when the serving loop is running, since it is fresher.
 
+## Operating the model
+
+* **Registry (shadow hour).** Each hourly run registers a versioned model with a card
+  (features, hyperparameters, training span, held-out scores, git commit) and it *waits*.
+  Next hour, rows issued after its training ended are unseen by it and by the live model
+  (trained earlier), so both are scored on exactly those rows; it goes live only if at least
+  as accurate. The first version compared the live model against an older held-out stand-in
+  for the new one and so never promoted anything (6 of 6 overnight); comparing the real
+  models on rows neither saw fixes that. Decisions are logged; `rollback()` restores.
+* **Calibration, hourly and separate from promotion.** Served ranges use a per-horizon
+  quantile of normalized CQR scores over the last 6 h of outcomes the live model has not
+  trained on, floored at 0 so a range is never narrower than the model's own 10-90% band.
+  The first version served the end state of the online calibrator, which swings with the
+  last hour (its night-time value shrank ranges to as little as 6% of the band): live
+  coverage was 38%. Recalibrated, the next unseen hour covered 79% (target 80%).
+* **Blend with CapMetro.** The trained model leaned late (+42 s mean error) and CapMetro
+  early (-97 s), so their errors partly cancel. Each hour a weight per predicted-horizon
+  bucket is fitted on the last 6 h of unseen outcomes (`models/blend.py`) and served as
+  `w * model + (1 - w) * CapMetro`, with the model's band moved to the blended centre before
+  calibration. Scored the way it is served (weights from earlier hours only, refitted hourly),
+  it beat CapMetro on all six metrics (MAE, median, p90, bias, share within 1 and 2 min)
+  overall, at every horizon, overnight, in the morning rush and with a crash on the path:
+  MAE 102.7 s vs 124.4 s on 487k held-out predictions. Weights are chosen by predicted, not
+  actual, horizon; choosing by actual horizon would leak the outcome.
+* **Live ledger.** The 15 s loop saves what it served once a minute, before the buses
+  arrive, and appends each file's SHA-256 to a hash-chained ledger. `score_live` verifies
+  the chain and every file hash, then scores only untampered predictions: a live test.
+* **Drift.** Hourly PSI of each model input (newest hour vs the rest; 0.1 watch, 0.25
+  drifted) and Ripple's lead over CapMetro. The lead is compared at the reference period's
+  horizon mix, because the newest hour is right-censored (only buses that already arrived
+  can be scored) and so over-represents short horizons where CapMetro is strong. First
+  night's finding: the lead fell from 18% to 10% at 11 pm to midnight with a +30 s bias:
+  late-night service, which the model had barely seen. More nights of data should close it.
+* **Contract.** `schemas/` holds JSON Schemas for every export file; the refresh validates
+  the new export before swapping it in, so the website and API never see a breaking change.
+
 ## Prediction ranges
 
 `models/conformal.py` implements split conformal (fixed width) and Adaptive Conformal

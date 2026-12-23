@@ -128,12 +128,15 @@ def tick(state: LiveState, out: Path, now: pd.Timestamp | None = None, log_dir: 
     timing["read_other_s"] = time.perf_counter() - t
 
     t = time.perf_counter()
-    staging = out / ".live_staging"
+    staging = out.parent / f".{out.name}_live_staging"  # outside out/: the hourly swap replaces out/
     shutil.rmtree(staging, ignore_errors=True)
     served: list = []
     n = arrivals(state.schedule, state.segments, matched, speeds, official, inc, at, None, staging,
                  predictor=state.predictor, bundle=state.bundle, rows_out=served)
     timing["predict_write_s"] = time.perf_counter() - t
+    # no bus has an upcoming stop (e.g. 5 am before service): publish an empty arrivals set
+    # rather than failing; stale per-stop files from the last tick must not linger
+    (staging / "arrivals").mkdir(parents=True, exist_ok=True)
 
     # swap the complete folder in: no stale stop files, no half-updated set
     with SwapLock():

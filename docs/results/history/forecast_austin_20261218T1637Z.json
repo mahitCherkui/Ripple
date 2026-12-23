@@ -1,0 +1,74 @@
+{
+  "unit": "mph (mean absolute error)",
+  "data_span_utc": [
+    "2026-12-17 22:45:00+00:00",
+    "2026-12-18 16:35:00+00:00"
+  ],
+  "test_from": "2026-12-18 12:10:00+00:00",
+  "blend_weight_on_persistence": {
+    "15": 0.7000000000000001,
+    "30": 0.65,
+    "60": 0.65
+  },
+  "by_horizon": {
+    "15": {
+      "n": 15185,
+      "persistence": 6.5,
+      "historical": 8.47,
+      "blend": 6.28
+    },
+    "30": {
+      "n": 12779,
+      "persistence": 6.58,
+      "historical": 8.42,
+      "blend": 6.38
+    },
+    "60": {
+      "n": 9085,
+      "persistence": 6.72,
+      "historical": 8.3,
+      "blend": 6.48
+    }
+  },
+  "by_horizon_fresh": {
+    "15": {
+      "n": 7053,
+      "persistence": 6.49,
+      "historical": 8.23,
+      "blend": 6.18
+    },
+    "30": {
+      "n": 4499,
+      "persistence": 6.46,
+      "historical": 8.17,
+      "blend": 6.19
+    },
+    "60": {
+      "n": 3681,
+      "persistence": 6.65,
+      "historical": 8.07,
+      "blend": 6.33
+    }
+  },
+  "by_horizon_stale": {
+    "15": {
+      "n": 8132,
+      "persistence": 6.51,
+      "historical": 8.69,
+      "blend": 6.37
+    },
+    "30": {
+      "n": 8280,
+      "persistence": 6.65,
+      "historical": 8.56,
+      "blend": 6.48
+    },
+    "60": {
+      "n": 5404,
+      "persistence": 6.77,
+      "historical": 8.46,
+      "blend": 6.57
+    }
+  },
+  "note": "Austin speeds come from bus GPS; most segments have no bus most of the time, so 'stale' rows are the realistic hard case. Needs days of data to be meaningful."
+}

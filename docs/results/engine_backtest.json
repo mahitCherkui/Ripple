@@ -1,0 +1,698 @@
+{
+ "arrive_by": {
+  "every_journey": {
+   "fixed_buffer": {
+    "00_min_buffer": {
+     "on_time": 0.5444023149072041,
+     "mean_head_start_min": 55.35222510476951
+    },
+    "05_min_buffer": {
+     "on_time": 0.6463779684693673,
+     "mean_head_start_min": 60.531829974057075
+    },
+    "10_min_buffer": {
+     "on_time": 0.7126322091398922,
+     "mean_head_start_min": 65.66952704051087
+    },
+    "15_min_buffer": {
+     "on_time": 0.7667132308920375,
+     "mean_head_start_min": 70.68549191778088
+    },
+    "20_min_buffer": {
+     "on_time": 0.8100179604869288,
+     "mean_head_start_min": 75.2833765715426
+    },
+    "30_min_buffer": {
+     "on_time": 0.8814607862702055,
+     "mean_head_start_min": 83.00439034124925
+    }
+   },
+   "planned": 8000,
+   "planned_ahead_min": 100,
+   "ripple": [
+    {
+     "asked_for": 0.8,
+     "fixed_buffer_on_time_at_same_head_start": 0.7231321250400501,
+     "mean_head_start_min": 66.64338455398124,
+     "on_time": 0.8305727399720615
+    },
+    {
+     "asked_for": 0.9,
+     "fixed_buffer_on_time_at_same_head_start": 0.7792986679305528,
+     "mean_head_start_min": 72.02175214528039,
+     "on_time": 0.9064059070045899
+    },
+    {
+     "asked_for": 0.95,
+     "fixed_buffer_on_time_at_same_head_start": 0.8213455907471384,
+     "mean_head_start_min": 76.50758331670325,
+     "on_time": 0.9397325883057274
+    }
+   ],
+   "scored": 5011,
+   "some_level_not_promised": 324
+  },
+  "fixed_buffer": {
+   "00_min_buffer": {
+    "on_time": 0.6412776412776413,
+    "mean_head_start_min": 52.23177723177723
+   },
+   "05_min_buffer": {
+    "on_time": 0.737919737919738,
+    "mean_head_start_min": 57.03112203112203
+   },
+   "10_min_buffer": {
+    "on_time": 0.7993447993447993,
+    "mean_head_start_min": 61.65847665847666
+   },
+   "15_min_buffer": {
+    "on_time": 0.8312858312858313,
+    "mean_head_start_min": 66.60933660933661
+   },
+   "20_min_buffer": {
+    "on_time": 0.8705978705978706,
+    "mean_head_start_min": 71.1056511056511
+   },
+   "30_min_buffer": {
+    "on_time": 0.9156429156429157,
+    "mean_head_start_min": 78.5995085995086
+   }
+  },
+  "planned": 8000,
+  "planned_ahead_min": 100,
+  "ripple": [
+   {
+    "asked_for": 0.8,
+    "fixed_buffer_on_time_at_same_head_start": 0.7984859356540772,
+    "mean_head_start_min": 61.5937755937756,
+    "on_time": 0.8566748566748567
+   },
+   {
+    "asked_for": 0.9,
+    "fixed_buffer_on_time_at_same_head_start": 0.830044120366701,
+    "mean_head_start_min": 66.41687141687142,
+    "on_time": 0.9312039312039312
+   },
+   {
+    "asked_for": 0.95,
+    "fixed_buffer_on_time_at_same_head_start": 0.8669423521882539,
+    "mean_head_start_min": 70.6875511875512,
+    "on_time": 0.9615069615069615
+   }
+  ],
+  "scored": 1221,
+  "some_level_not_promised": 55
+ },
+ "bunching": {
+  "cases": 2293,
+  "independent_groups": 21,
+  "event_rate": 0.03052769297863059,
+  "Ripple": {
+   "brier": 0.02507101777147845,
+   "calibration_error": 0.006529655473179306,
+   "bins": [
+    {
+     "predicted": 0.011896636993076222,
+     "observed": 0.009891196834817012,
+     "n": 2022
+    },
+    {
+     "predicted": 0.13376760563380297,
+     "observed": 0.09154929577464789,
+     "n": 142
+    },
+    {
+     "predicted": 0.24323770491803295,
+     "observed": 0.19672131147540983,
+     "n": 61
+    },
+    {
+     "predicted": 0.3450625000000002,
+     "observed": 0.35,
+     "n": 40
+    },
+    {
+     "predicted": 0.4340476190476194,
+     "observed": 0.42857142857142855,
+     "n": 21
+    },
+    {
+     "predicted": 0.538928571428571,
+     "observed": 0.2857142857142857,
+     "n": 7
+    },
+    {
+     "predicted": 0,
+     "observed": 0,
+     "n": 0
+    },
+    {
+     "predicted": 0,
+     "observed": 0,
+     "n": 0
+    },
+    {
+     "predicted": 0,
+     "observed": 0,
+     "n": 0
+    },
+    {
+     "predicted": 0,
+     "observed": 0,
+     "n": 0
+    }
+   ]
+  },
+  "baselines": [
+   {
+    "what": "timetable (certain)",
+    "score": {
+     "brier": 0.030527692978630616,
+     "calibration_error": 0.030527692978630616
+    },
+    "ripple_brier_reduction": 0.17874508928571298,
+    "ci95": [
+     0.09022518382352918,
+     0.25214054054054014
+    ]
+   },
+   {
+    "what": "current delay carried forward (certain)",
+    "score": {
+     "brier": 0.030527692978630616,
+     "calibration_error": 0.030527692978630616
+    },
+    "ripple_brier_reduction": 0.17874508928571298,
+    "ci95": [
+     0.09022518382352918,
+     0.25214054054054014
+    ]
+   },
+   {
+    "what": "historical rate for the same planned gap",
+    "score": {
+     "brier": 0.02978434187305787,
+     "calibration_error": 0.004910932660289129
+    },
+    "ripple_brier_reduction": 0.15824838842059386,
+    "ci95": [
+     0.07071785275770137,
+     0.2275258250194172
+    ]
+   },
+   {
+    "what": "historical rate for the same gap after current delays",
+    "score": {
+     "brier": 0.026628195451193756,
+     "calibration_error": 0.004315366669882672
+    },
+    "ripple_brier_reduction": 0.0584785282415935,
+    "ci95": [
+     0.0057097684280035255,
+     0.10426805060602073
+    ]
+   },
+   {
+    "what": "the same, and the same time until the change",
+    "score": {
+     "brier": 0.02667142770052593,
+     "calibration_error": 0.0047962369783471235
+    },
+    "ripple_brier_reduction": 0.06000465918125264,
+    "ci95": [
+     0.009008559406376682,
+     0.10573799900472092
+    ]
+   }
+  ],
+  "alert_at_50pct": {
+   "alerts": 7,
+   "precision": 0.2857142857142857,
+   "recall": 0.02857142857142857
+  }
+ },
+ "depart_at": {
+  "every_journey": {
+   "half_hours": 20,
+   "live_3_min_spare": {
+    "on_time": 0.5854559347936488,
+    "missed_a_transfer": 0.15384615384615385,
+    "mean_travel_min": 74.94893020886414,
+    "p95_travel_min": 128.11666666666667,
+    "mean_transfers": 1.116403464085429
+   },
+   "live_5_min_spare": {
+    "on_time": 0.5589658685684946,
+    "missed_a_transfer": 0.11385634233316352,
+    "mean_travel_min": 75.2300263202582,
+    "p95_travel_min": 125.78333333333333,
+    "mean_transfers": 1.075522159959101
+   },
+   "live_7_min_spare": {
+    "on_time": 0.5301833927661637,
+    "missed_a_transfer": 0.09156902699949057,
+    "mean_travel_min": 75.9375933944644,
+    "p95_travel_min": 127.53333333333333,
+    "mean_transfers": 1.0447019867548286
+   },
+   "live_fastest": {
+    "on_time": 0.5858380030565116,
+    "missed_a_transfer": 0.28336729495669893,
+    "mean_travel_min": 76.26758999830173,
+    "p95_travel_min": 133.2,
+    "mean_transfers": 1.2112837493630453
+   },
+   "missed_change_vs_live_ci95": [
+    -0.13714285714285715,
+    -0.11853512705530643
+   ],
+   "missed_change_vs_padded_ci95": [
+    -0.006721536351165981,
+    0.009681713663318407
+   ],
+   "note": "every journey; a time the recorder missed is filled in from the same trip's nearest recorded stop, or from what was expected",
+   "on_time_gain_vs_live_ci95": [
+    0.06053639846743295,
+    0.07705367637455923
+   ],
+   "on_time_gain_vs_padded_ci95": [
+    0.06292819081451408,
+    0.07598071158608107
+   ],
+   "padded_rival": "live_3_min_spare",
+   "planned": 8000,
+   "ripple_on_time": {
+    "on_time": 0.6548650025470575,
+    "missed_a_transfer": 0.15562913907284767,
+    "mean_travel_min": 72.91930081507911,
+    "p95_travel_min": 124.08333333333333,
+    "mean_transfers": 1.1124554253691807
+   },
+   "ripple_probability": {
+    "brier": 0.1483821215932245,
+    "calibration_error": 0.022503502292409112,
+    "bins": [
+     {
+      "predicted": 0.019480968858131498,
+      "observed": 0.07151095732410612,
+      "n": 867
+     },
+     {
+      "predicted": 0.14519067796610172,
+      "observed": 0.2033898305084746,
+      "n": 236
+     },
+     {
+      "predicted": 0.2510018050541518,
+      "observed": 0.3285198555956679,
+      "n": 277
+     },
+     {
+      "predicted": 0.3490503246753247,
+      "observed": 0.39935064935064934,
+      "n": 308
+     },
+     {
+      "predicted": 0.45146355353075157,
+      "observed": 0.49658314350797267,
+      "n": 439
+     },
+     {
+      "predicted": 0.5491916961130731,
+      "observed": 0.5636042402826855,
+      "n": 566
+     },
+     {
+      "predicted": 0.6484657622739026,
+      "observed": 0.6640826873385013,
+      "n": 774
+     },
+     {
+      "predicted": 0.7538457760314343,
+      "observed": 0.74950884086444,
+      "n": 1018
+     },
+     {
+      "predicted": 0.8542520819987197,
+      "observed": 0.8449711723254324,
+      "n": 1561
+     },
+     {
+      "predicted": 0.9451453488372064,
+      "observed": 0.9330011074197121,
+      "n": 1806
+     }
+    ]
+   },
+   "scored": 7852,
+   "timetable_fastest": {
+    "on_time": 0.5151553744268935,
+    "missed_a_transfer": 0.44867549668874174,
+    "mean_travel_min": 80.23865469519444,
+    "p95_travel_min": 140.45,
+    "mean_transfers": 1.2091186958734872
+   }
+  },
+  "goal": "arrive within 10 minutes of the timetable's fastest journey",
+  "half_hours": 20,
+  "live_3_min_spare": {
+   "on_time": 0.6881164866134291,
+   "missed_a_transfer": 0.08830436824800376,
+   "mean_travel_min": 60.0639502113668,
+   "p95_travel_min": 103.06666666666666,
+   "mean_transfers": 0.7186472522310897
+  },
+  "live_5_min_spare": {
+   "on_time": 0.6674495068107049,
+   "missed_a_transfer": 0.06622827618600281,
+   "mean_travel_min": 60.285705338969784,
+   "p95_travel_min": 103.43333333333334,
+   "mean_transfers": 0.6961014560826634
+  },
+  "live_7_min_spare": {
+   "on_time": 0.6500704556129596,
+   "missed_a_transfer": 0.04837952090183185,
+   "mean_travel_min": 60.5800297479255,
+   "p95_travel_min": 103.06666666666666,
+   "mean_transfers": 0.677782996712067
+  },
+  "live_fastest": {
+   "on_time": 0.6834194457491736,
+   "missed_a_transfer": 0.171911695631752,
+   "mean_travel_min": 60.838335681853714,
+   "p95_travel_min": 105.26666666666667,
+   "mean_transfers": 0.7787693752935599
+  },
+  "missed_change_vs_live_ci95": [
+   -0.1009557945041816,
+   -0.08297153883260974
+  ],
+  "missed_change_vs_padded_ci95": [
+   -0.018404907975460124,
+   0.0028536485935589076
+  ],
+  "note": "journeys whose buses were all recorded",
+  "on_time_gain_vs_live_ci95": [
+   0.0459915611814346,
+   0.06554953178905865
+  ],
+  "on_time_gain_vs_padded_ci95": [
+   0.03907203907203907,
+   0.06195737963693765
+  ],
+  "padded_rival": "live_3_min_spare",
+  "planned": 8000,
+  "ripple_on_time": {
+   "on_time": 0.7388445279473883,
+   "missed_a_transfer": 0.07937999060591827,
+   "mean_travel_min": 58.49289963989354,
+   "p95_travel_min": 100.76666666666667,
+   "mean_transfers": 0.7153593236261109
+  },
+  "ripple_probability": {
+   "brier": 0.11203599401127315,
+   "calibration_error": 0.02554837952090177,
+   "bins": [
+    {
+     "predicted": 0.01851522842639592,
+     "observed": 0.015228426395939087,
+     "n": 197
+    },
+    {
+     "predicted": 0.14041666666666663,
+     "observed": 0.1111111111111111,
+     "n": 36
+    },
+    {
+     "predicted": 0.25704081632653064,
+     "observed": 0.3673469387755102,
+     "n": 49
+    },
+    {
+     "predicted": 0.3516037735849056,
+     "observed": 0.5283018867924528,
+     "n": 53
+    },
+    {
+     "predicted": 0.45176470588235285,
+     "observed": 0.6176470588235294,
+     "n": 68
+    },
+    {
+     "predicted": 0.5488915094339623,
+     "observed": 0.5566037735849056,
+     "n": 106
+    },
+    {
+     "predicted": 0.6488450292397664,
+     "observed": 0.672514619883041,
+     "n": 171
+    },
+    {
+     "predicted": 0.7546068548387096,
+     "observed": 0.7620967741935484,
+     "n": 248
+    },
+    {
+     "predicted": 0.8564095744680842,
+     "observed": 0.8893617021276595,
+     "n": 470
+    },
+    {
+     "predicted": 0.9474281805745561,
+     "observed": 0.9534883720930233,
+     "n": 731
+    }
+   ]
+  },
+  "scored": 2129,
+  "timetable_fastest": {
+   "on_time": 0.6204790981681501,
+   "missed_a_transfer": 0.2940347581023955,
+   "mean_travel_min": 64.0447627994363,
+   "p95_travel_min": 112.31666666666666,
+   "mean_transfers": 0.779708783466411
+  }
+ },
+ "knock_on": {
+  "assume_on_time_mae_s": 624.7898089171977,
+  "carry_delay_mae_s": 392.94267515923576,
+  "ci95": [
+   0.47617879763707316,
+   0.6402231494069663
+  ],
+  "gain_over_minus_layover_s_ci95": [
+   55.40764331210191,
+   83.03821656050955
+  ],
+  "late_buses": 157,
+  "minus_layover_mae_s": 340.25477707006365,
+  "reduction_vs_on_time": 0.5657342087020351,
+  "ripple_mae_s": 271.32484076433116,
+  "usual_start_mae_s": 530.7057324840761
+ },
+ "observed_arrivals": 56183,
+ "stops_recorded_share": 0.6807739799449095,
+ "test_day": "20261222",
+ "test_hours": "11:39 to 23:02",
+ "trained_on": [
+  "20261217",
+  "20261218"
+ ],
+ "transfers": {
+  "cases": 5705,
+  "independent_groups": 22,
+  "event_rate": 0.8482033304119486,
+  "Ripple": {
+   "brier": 0.07643204097283075,
+   "calibration_error": 0.008549079754594421,
+   "bins": [
+    {
+     "predicted": 0.03149408284023667,
+     "observed": 0.029585798816568046,
+     "n": 169
+    },
+    {
+     "predicted": 0.14848101265822788,
+     "observed": 0.27848101265822783,
+     "n": 79
+    },
+    {
+     "predicted": 0.24688356164383557,
+     "observed": 0.2602739726027397,
+     "n": 73
+    },
+    {
+     "predicted": 0.3478605769230771,
+     "observed": 0.3076923076923077,
+     "n": 104
+    },
+    {
+     "predicted": 0.44974137931034464,
+     "observed": 0.49137931034482757,
+     "n": 116
+    },
+    {
+     "predicted": 0.5541666666666669,
+     "observed": 0.5310734463276836,
+     "n": 177
+    },
+    {
+     "predicted": 0.6537693798449613,
+     "observed": 0.6627906976744186,
+     "n": 258
+    },
+    {
+     "predicted": 0.7486670761670762,
+     "observed": 0.7616707616707616,
+     "n": 407
+    },
+    {
+     "predicted": 0.854511173184357,
+     "observed": 0.8645251396648045,
+     "n": 716
+    },
+    {
+     "predicted": 0.9759615917914478,
+     "observed": 0.9733777038269551,
+     "n": 3606
+    }
+   ]
+  },
+  "baselines": [
+   {
+    "what": "timetable (certain)",
+    "score": {
+     "brier": 0.15179666958808063,
+     "calibration_error": 0.15179666958808058
+    },
+    "ripple_brier_reduction": 0.49648407188221777,
+    "ci95": [
+     0.4599001111491108,
+     0.5306622409326425
+    ]
+   },
+   {
+    "what": "current delay carried forward (certain)",
+    "score": {
+     "brier": 0.12164767747589833,
+     "calibration_error": 0.12164767747589836
+    },
+    "ripple_brier_reduction": 0.37169338076368963,
+    "ci95": [
+     0.350097837112172,
+     0.3972219162541254
+    ]
+   },
+   {
+    "what": "historical rate for the same planned gap",
+    "score": {
+     "brier": 0.11567566206298555,
+     "calibration_error": 0.027502284193031135
+    },
+    "ripple_brier_reduction": 0.33925564280571474,
+    "ci95": [
+     0.29868903686953663,
+     0.38715372724036956
+    ]
+   },
+   {
+    "what": "historical rate for the same gap after current delays",
+    "score": {
+     "brier": 0.08314341236963939,
+     "calibration_error": 0.012738071953131772
+    },
+    "ripple_brier_reduction": 0.08072042276748503,
+    "ci95": [
+     0.06274662324348579,
+     0.09811987008812884
+    ]
+   },
+   {
+    "what": "the same, and the same time until the change",
+    "score": {
+     "brier": 0.0822332098775227,
+     "calibration_error": 0.008729744422807398
+    },
+    "ripple_brier_reduction": 0.07054532971936944,
+    "ci95": [
+     0.052461223248571054,
+     0.09157638672329671
+    ]
+   }
+  ]
+ },
+ "trips_cancelled": 332,
+ "twin_tuning": {
+  "hop_scale": 1.3,
+  "drift": -0.16,
+  "recover": -0.005,
+  "rate_scale": 0.7,
+  "start_scale": 1
+ },
+ "twin_vs_reality": {
+  "change_30_min_later": {
+   "0-2 min late": {
+    "real_quartiles_s": [
+     -129,
+     -44,
+     61
+    ],
+    "simulated_quartiles_s": [
+     -131,
+     -22,
+     170
+    ]
+   },
+   "10-20 min late": {
+    "real_quartiles_s": [
+     -301,
+     -121,
+     64
+    ],
+    "simulated_quartiles_s": [
+     -270,
+     -100,
+     135
+    ]
+   },
+   "5-10 min late": {
+    "real_quartiles_s": [
+     -291,
+     -131,
+     47
+    ],
+    "simulated_quartiles_s": [
+     -256,
+     -45,
+     159
+    ]
+   }
+  },
+  "p10": {
+   "real_s": -114,
+   "simulated_s": -118
+  },
+  "p25": {
+   "real_s": -30,
+   "simulated_s": -33
+  },
+  "p50": {
+   "real_s": 65,
+   "simulated_s": 108
+  },
+  "p75": {
+   "real_s": 213,
+   "simulated_s": 334
+  },
+  "p90": {
+   "real_s": 413,
+   "simulated_s": 599
+  },
+  "p95": {
+   "real_s": 597,
+   "simulated_s": 781
+  },
+  "stops_compared": 56183
+ }
+}

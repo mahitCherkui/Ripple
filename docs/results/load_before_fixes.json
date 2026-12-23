@@ -1,0 +1,106 @@
+{
+ "all": {
+  "n": 6001,
+  "median_ms": 2556.111,
+  "p95_ms": 5733.444,
+  "p99_ms": 8988.889,
+  "mean_ms": 2696.83
+ },
+ "by_request": {
+  "arrive-by": {
+   "n": 415,
+   "median_ms": 3504.467,
+   "p95_ms": 5704.806,
+   "p99_ms": 6296.45,
+   "mean_ms": 3555.043
+  },
+  "cascade": {
+   "n": 348,
+   "median_ms": 4010.739,
+   "p95_ms": 6036.341,
+   "p99_ms": 6798.476,
+   "mean_ms": 3839.64
+  },
+  "network": {
+   "n": 374,
+   "median_ms": 163.702,
+   "p95_ms": 10606.145,
+   "p99_ms": 11592.654,
+   "mean_ms": 3093.382
+  },
+  "plan": {
+   "n": 1458,
+   "median_ms": 3522.048,
+   "p95_ms": 5562.124,
+   "p99_ms": 5995.336,
+   "mean_ms": 3490.878
+  },
+  "reach": {
+   "n": 430,
+   "median_ms": 3235.219,
+   "p95_ms": 5346.308,
+   "p99_ms": 5845.339,
+   "mean_ms": 3450.113
+  },
+  "reach-confident": {
+   "n": 407,
+   "median_ms": 3260.335,
+   "p95_ms": 5854.52,
+   "p99_ms": 6778.99,
+   "mean_ms": 3662.792
+  },
+  "replay": {
+   "n": 395,
+   "median_ms": 3272.905,
+   "p95_ms": 5591.242,
+   "p99_ms": 6174.967,
+   "mean_ms": 3466.111
+  },
+  "scenario": {
+   "n": 712,
+   "median_ms": 3808.666,
+   "p95_ms": 5733.444,
+   "p99_ms": 6036.528,
+   "mean_ms": 3611.692
+  },
+  "vehicles": {
+   "n": 1462,
+   "median_ms": 38.302,
+   "p95_ms": 777.71,
+   "p99_ms": 1473.431,
+   "mean_ms": 144.031
+  }
+ },
+ "failed": 0,
+ "heap_mb": 260,
+ "machine": {
+  "cores": 15,
+  "cpu": "Apple M5 Pro",
+  "go": "go1.27.5",
+  "note": "measured beside the running recorder, live predictor and website",
+  "os": "darwin/arm64"
+ },
+ "measured_at": "2026-12-23T06:05:21Z",
+ "note": "synthetic users pausing 1-4 s between requests, on the same machine as the server, over loopback TCP; the bus positions are one recorded moment, so no new data arrives during the test",
+ "requests": 6001,
+ "requests_per_s": 300,
+ "scenario_cache_hit_rate": 0.27,
+ "seconds": 20,
+ "service_date": "20261222",
+ "streams": {
+  "delivered_during_load": 1000,
+  "frames": 100,
+  "open": 1000,
+  "open_during_load": true,
+  "time_to_reach_every_client": {
+   "n": 100,
+   "median_ms": 11.41,
+   "p95_ms": 15.673,
+   "p99_ms": 38.705,
+   "mean_ms": 12.261
+  }
+ },
+ "turned_away_busy": 867,
+ "users": 1500,
+ "what": "The realistic load test before the fixes it led to. Compare with \"load\" in engine_bench.json. This run used one frozen moment of bus data."
+}

@@ -1,0 +1,352 @@
+{
+ "ingestion": {
+  "crash_recovery_ms": 1.01,
+  "events": 1564453,
+  "events_lost_in_crash": 1,
+  "events_per_s": 521049,
+  "feed_delay_s": {
+   "median": 12,
+   "p95": 20
+  },
+  "files_ingested": 9674,
+  "full_scan_events_per_s": 24550998,
+  "log_mb": 87.61,
+  "machine": {
+   "cores": 15,
+   "cpu": "Apple M5 Pro",
+   "go": "go1.27.5",
+   "note": "measured beside the running recorder, live predictor and website",
+   "os": "darwin/arm64"
+  },
+  "measured_at": "2026-12-23T06:22:30Z",
+  "note": "real recorded CapMetro snapshots read from disk; one writer thread",
+  "rebuild_past_moment": {
+   "mean_ms": 0.367,
+   "median_ms": 0.403,
+   "n": 300,
+   "p95_ms": 0.529,
+   "p99_ms": 0.717
+  },
+  "repeats_dropped": 6965,
+  "seconds": 3,
+  "service_date": "20261222",
+  "snapshots": 9675,
+  "trip_days": 8897,
+  "vehicles": 314
+ },
+ "load": {
+  "all": {
+   "n": 11272,
+   "median_ms": 13.113,
+   "p95_ms": 1506.235,
+   "p99_ms": 2080.189,
+   "mean_ms": 165.152
+  },
+  "by_request": {
+   "arrive-by": {
+    "n": 745,
+    "median_ms": 29.216,
+    "p95_ms": 116.911,
+    "p99_ms": 214.169,
+    "mean_ms": 41.006
+   },
+   "cascade": {
+    "n": 647,
+    "median_ms": 9.367,
+    "p95_ms": 1730.614,
+    "p99_ms": 2127.865,
+    "mean_ms": 369.262
+   },
+   "network": {
+    "n": 674,
+    "median_ms": 11.529,
+    "p95_ms": 1613.131,
+    "p99_ms": 2382.629,
+    "mean_ms": 183.602
+   },
+   "plan": {
+    "n": 2783,
+    "median_ms": 8.565,
+    "p95_ms": 91.711,
+    "p99_ms": 163.271,
+    "mean_ms": 21.89
+   },
+   "reach": {
+    "n": 795,
+    "median_ms": 4.928,
+    "p95_ms": 87.564,
+    "p99_ms": 165.338,
+    "mean_ms": 18.852
+   },
+   "reach-confident": {
+    "n": 720,
+    "median_ms": 89.958,
+    "p95_ms": 261.688,
+    "p99_ms": 323.529,
+    "mean_ms": 107.928
+   },
+   "replay": {
+    "n": 733,
+    "median_ms": 7.369,
+    "p95_ms": 93.459,
+    "p99_ms": 147.306,
+    "mean_ms": 20.611
+   },
+   "scenario": {
+    "n": 1389,
+    "median_ms": 835.216,
+    "p95_ms": 2127.868,
+    "p99_ms": 2352.042,
+    "mean_ms": 903.399
+   },
+   "vehicles": {
+    "n": 2786,
+    "median_ms": 3.636,
+    "p95_ms": 81.939,
+    "p99_ms": 134.33,
+    "mean_ms": 16.096
+   }
+  },
+  "failed": 0,
+  "failures": {},
+  "heap_mb": 240.8,
+  "machine": {
+   "cores": 15,
+   "cpu": "Apple M5 Pro",
+   "go": "go1.27.5",
+   "note": "measured beside the running recorder, live predictor and website",
+   "os": "darwin/arm64"
+  },
+  "measured_at": "2026-12-23T06:27:04Z",
+  "note": "synthetic users pausing 1-4 s between requests, on the same machine as the server, over loopback TCP; a recorded afternoon plays in real time, so new positions are stored and streamed during the test",
+  "requests": 11272,
+  "requests_per_s": 564,
+  "scenario_cache_hit_rate": 0,
+  "seconds": 20,
+  "service_date": "20261222",
+  "streams": {
+   "delivered_during_load": 1000,
+   "frames": 100,
+   "open": 1000,
+   "open_during_load": true,
+   "time_to_reach_every_client": {
+    "n": 100,
+    "median_ms": 10.855,
+    "p95_ms": 13.839,
+    "p99_ms": 24.363,
+    "mean_ms": 11.26
+   }
+  },
+  "turned_away_busy": 0,
+  "users": 1500
+ },
+ "predictions": {
+  "arrive_by": {
+   "mean_ms": 15.033,
+   "median_ms": 13.773,
+   "n": 150,
+   "p95_ms": 34.433,
+   "p99_ms": 43.073
+  },
+  "buses_live": 195,
+  "delay_draws_per_s": 25376122,
+  "machine": {
+   "cores": 15,
+   "cpu": "Apple M5 Pro",
+   "go": "go1.27.5",
+   "note": "measured beside the running recorder, live predictor and website",
+   "os": "darwin/arm64"
+  },
+  "measured_at": "2026-12-23T06:23:20Z",
+  "model_kb": 14.49,
+  "plan_with_400_futures_per_option": {
+   "mean_ms": 2.691,
+   "median_ms": 2.376,
+   "n": 1000,
+   "p95_ms": 6.198,
+   "p99_ms": 8.478
+  },
+  "refresh_all_forecasts": {
+   "mean_ms": 1.191,
+   "median_ms": 1.184,
+   "n": 50,
+   "p95_ms": 1.389,
+   "p99_ms": 1.402
+  },
+  "service_date": "20261222"
+ },
+ "routing": {
+  "answered": 2955,
+  "connection_scan": {
+   "mean_ms": 0.033,
+   "median_ms": 0.03,
+   "n": 3000,
+   "p95_ms": 0.065,
+   "p99_ms": 0.09
+  },
+  "dijkstra_time_expanded": {
+   "mean_ms": 1.077,
+   "median_ms": 0.478,
+   "n": 3000,
+   "p95_ms": 2.499,
+   "p99_ms": 13.135
+  },
+  "disagreements": 0,
+  "graph": {
+   "patterns": 155,
+   "ride_and_wait_edges": 297156,
+   "routes": 71,
+   "stops": 2356,
+   "time_expanded_nodes": 149739,
+   "trips": 4496,
+   "walk_edges": 12140
+  },
+  "heap_mb": 4.6,
+  "load_feed_s": 0.29,
+  "machine": {
+   "cores": 15,
+   "cpu": "Apple M5 Pro",
+   "go": "go1.27.5",
+   "note": "measured beside the running recorder, live predictor and website",
+   "os": "darwin/arm64"
+  },
+  "measured_at": "2026-12-23T06:22:27Z",
+  "note": "RAPTOR also returns the full Pareto set by number of transfers; the two baselines return arrival time only",
+  "one_to_all": {
+   "mean_ms": 0.12,
+   "median_ms": 0.119,
+   "n": 3000,
+   "p95_ms": 0.143,
+   "p99_ms": 0.164
+  },
+  "parallel_queries_per_s": 111284,
+  "queries": 3000,
+  "raptor": {
+   "mean_ms": 0.096,
+   "median_ms": 0.102,
+   "n": 3000,
+   "p95_ms": 0.143,
+   "p99_ms": 0.162
+  },
+  "rebuild_timetable": {
+   "mean_ms": 0.497,
+   "median_ms": 0.481,
+   "n": 50,
+   "p95_ms": 0.865,
+   "p99_ms": 0.975
+  },
+  "service_date": "20261222",
+  "speedup_vs_connection_scan": 0.34,
+  "speedup_vs_dijkstra": 11.22,
+  "speedup_vs_dijkstra_median": 4.69,
+  "update_one_trip": {
+   "mean_ms": 0.019,
+   "median_ms": 0.01,
+   "n": 2000,
+   "p95_ms": 0.067,
+   "p99_ms": 0.122
+  },
+  "update_speedup": 26.16
+ },
+ "simulation": {
+  "affected_only": {
+   "mean_ms": 0.281,
+   "median_ms": 0.07,
+   "n": 180,
+   "p95_ms": 0.939,
+   "p99_ms": 1.077
+  },
+  "disagreements": 0,
+  "full_day": {
+   "mean_ms": 5.451,
+   "median_ms": 5.243,
+   "n": 180,
+   "p95_ms": 6.892,
+   "p99_ms": 7.535
+  },
+  "interventions": {
+   "breakdowns": 120,
+   "futures_each": 16,
+   "hold_to_60pct_gap": {
+    "extra_missed_connections": 355.12,
+    "extra_wait_s": 101.57,
+    "lost_trips": 11.46,
+    "recovery_min": 602.85,
+    "reduction": -0,
+    "reduction_ci95": [
+     -0,
+     -0
+    ]
+   },
+   "note": "simulated",
+   "nothing": {
+    "extra_missed_connections": 354.45,
+    "extra_wait_s": 108.8,
+    "lost_trips": 11.46,
+    "recovery_min": 600.8,
+    "reduction": 0,
+    "reduction_ci95": [
+     0,
+     0
+    ]
+   },
+   "spare_bus_20_min": {
+    "extra_missed_connections": 23.1,
+    "extra_wait_s": 8.38,
+    "lost_trips": 1,
+    "recovery_min": 35.66,
+    "reduction": 0.93,
+    "reduction_ci95": [
+     0.93,
+     0.94
+    ]
+   },
+   "spare_bus_and_hold": {
+    "extra_missed_connections": 23.88,
+    "extra_wait_s": 5.28,
+    "lost_trips": 1,
+    "recovery_min": 99.3,
+    "reduction": 0.93,
+    "reduction_ci95": [
+     0.92,
+     0.94
+    ]
+   }
+  },
+  "machine": {
+   "cores": 15,
+   "cpu": "Apple M5 Pro",
+   "go": "go1.27.5",
+   "note": "measured beside the running recorder, live predictor and website",
+   "os": "darwin/arm64"
+  },
+  "mean_trips_recomputed": 44.52,
+  "measured_at": "2026-12-23T06:23:23Z",
+  "median_speedup_by_kind": {
+   "breakdown": 138.62,
+   "demand": 9.31,
+   "extra_buses": 95.75,
+   "late_bus": 130.76,
+   "reduced_service": 107.83,
+   "road_closure": 10.46,
+   "route_cancelled": 92.72,
+   "stop_closure": 11.81,
+   "traffic": 9.91
+  },
+  "planned_connections": 100128,
+  "report_with_32_futures": {
+   "mean_ms": 3.428,
+   "median_ms": 2.784,
+   "n": 180,
+   "p95_ms": 6.776,
+   "p99_ms": 8.683
+  },
+  "scenarios": 180,
+  "service_date": "20261222",
+  "simulated_stop_events_per_s": 28294808,
+  "speedup_mean": 19.4,
+  "speedup_median": 74.9,
+  "stop_events_per_day": 154235,
+  "trips": 4496
+ }
+}

@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ripple.local/schemas/v1/scoreboard.schema.json",
+  "title": "Held-out Ripple vs CapMetro scores (scoreboard.json)",
+  "type": "object",
+  "properties": {
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "data_span_utc": {
+      "type": [
+        "string",
+        "array"
+      ]
+    },
+    "test_period_from": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "by_horizon": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "horizon_min": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "capmetro_mae_s": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ripple_mae_s": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "coverage_80": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "horizon_min",
+          "n",
+          "capmetro_mae_s",
+          "ripple_mae_s"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "by_condition": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "condition": {
+            "type": "string"
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "ripple_mae_s": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "capmetro_mae_s": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "coverage_80": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "condition",
+          "n",
+          "ripple_mae_s",
+          "capmetro_mae_s",
+          "coverage_80"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "days": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "capmetro_mae_s": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ripple_mae_s": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "date",
+          "n"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "coverage_80": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "generated_at",
+    "by_horizon"
+  ],
+  "additionalProperties": true
+}

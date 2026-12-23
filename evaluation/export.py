@@ -24,6 +24,7 @@ import pandas as pd
 from evaluation.metrics import horizon_bucket
 from models.arrival import ArrivalPredictor, SpeedLookup
 from models.baselines import HistoricalAverage
+from models.blend import blend_band
 from models.duration import prepare
 from pipeline import lake
 from pipeline.geo import haversine_m
@@ -34,6 +35,10 @@ log = logging.getLogger("ripple.export")
 TZ = "America/Chicago"
 CRASH_AHEAD_M = 300.0
 LATE_DATA_S = 120  # plan: if bus data is > 2 min old, show CapMetro's estimate and say so
+
+
+# scoreboard.json uses short keys (the website's contract); the replay names them in words
+CONDITION_KEYS = {"crash on the path ahead": "crash", "no crash on the path": "normal"}
 
 
 def iso(ts) -> str | None:
@@ -263,9 +268,12 @@ def arrivals(schedule, segments, matched, speeds, official, inc, at, model_path:
             qn = bundle.get("q_norm", {})  # calibrated multiples of band width (normalized conformal)
             hb = horizon_bucket((P.loc[ok, "predicted"] - at).dt.total_seconds() / 60)
             q = hb.map(lambda b: qn.get(int(b)) if pd.notna(b) else None).astype(float)
-            q = q.where(np.isfinite(q))
+            q = q.where(np.isfinite(q)).clip(lower=0.0)  # never narrower than the model's own band
             width = (ml["ml_high"] - ml["ml_low"]).dt.total_seconds().clip(lower=30.0)
             pad = pd.to_timedelta(q * width, unit="s")  # NaN -> NaT: no range without calibration
+            # blend with CapMetro by predicted horizon (weights refit hourly, models/blend.py);
+            # the band moves with the blended middle, then gets the calibrated widening
+            ml = blend_band(ml, P.loc[ok, "capmetro"].astype(utc), hb, bundle.get("blend_w", {}))
             P.loc[ok, "shown"] = ml["ml_predicted"].astype(utc)
             P.loc[ok, "low"] = (ml["ml_low"] - pad).astype(utc)
             P.loc[ok, "high"] = (ml["ml_high"] + pad).astype(utc)
@@ -343,11 +351,12 @@ def scoreboard(results_path: Path, at: pd.Timestamp) -> dict:
                      "coverage_80": h2h.get("coverage_80")})
     return {
         "generated_at": iso(at),
-        "data_span_utc": res.get("data_span_utc"),
-        "test_period_from": res.get("split", {}).get("cut"),
+        "data_span_utc": [iso(t) for t in res.get("data_span_utc") or []],
+        "test_period_from": iso(res.get("split", {}).get("cut")),
         "by_horizon": by_h,
         "by_condition": [
-            {"condition": c["condition"], "n": c["n"], "ripple_mae_s": c["ripple"]["mae_s"],
+            {"condition": CONDITION_KEYS.get(c["condition"], c["condition"]), "n": c["n"],
+             "ripple_mae_s": c["ripple"]["mae_s"],
              "capmetro_mae_s": c["capmetro"]["mae_s"], "coverage_80": c.get("coverage_80")}
             for c in h2h.get("by_condition", [])
         ],

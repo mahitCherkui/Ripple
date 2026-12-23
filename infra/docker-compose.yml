@@ -1,0 +1,34 @@
+# Ripple on one machine: record -> train hourly -> serve every 15 s -> API.
+#   docker compose -f infra/docker-compose.yml up -d --build
+# All services share ../data (raw snapshots, lake, models, export); only the API is exposed.
+name: ripple
+
+x-python: &python
+  build: { context: .., dockerfile: Dockerfile }
+  image: ripple-python
+  volumes: ["../data:/app/data"]
+  restart: unless-stopped
+  environment: { TZ: America/Chicago }
+
+services:
+  recorder:  # every public feed, raw, forever
+    <<: *python
+    command: ["python", "-m", "recorder.recorder", "--out", "data/raw"]
+
+  refresh:   # training: rebuild, tune, retrain, score, export, every hour
+    <<: *python
+    command: ["bash", "scripts/refresh_loop.sh", "60", "1000000"]
+    depends_on: [recorder]
+
+  live:      # serving: arrivals every 15 s from the newest snapshots
+    <<: *python
+    command: ["python", "-m", "evaluation.live", "--every", "15"]
+    depends_on: [refresh]
+
+  api:       # read-only HTTP API over data/export/v1
+    build: { context: .., dockerfile: backend/Dockerfile }
+    image: ripple-api
+    volumes: ["../data:/data:ro"]
+    ports: ["8080:8080"]
+    restart: unless-stopped
+    depends_on: [live]

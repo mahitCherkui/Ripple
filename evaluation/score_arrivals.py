@@ -27,16 +27,21 @@ import numpy as np
 import pandas as pd
 
 from evaluation.leakage import assert_no_future
-from evaluation.metrics import coverage, horizon_bucket, summarize
+from evaluation.metrics import coverage, epoch_s, horizon_bucket, summarize
+from evaluation.outcomes import match_actual
 from models.arrival import ArrivalPredictor, SpeedLookup, trip_pace
 from models.arrival_ml import FEATURES, ArrivalGBM, active_incidents, crash_on_path, time_split
 from models.arrival_ml import tune as tune_gbm
-from models.conformal import AdaptiveConformal, conformity_scores
+from models.blend import blend_band, errors_s, fit_weights, rolling_blend
+from models.conformal import AdaptiveConformal, conformity_scores, serving_q_norm
 from models.registry import Registry
 from pipeline import lake
 from pipeline.gtfs import Schedule
 from pipeline.speeds import intervals
 
+BAND = ["ml_predicted", "ml_low", "ml_high"]
+CAL_WINDOW = pd.Timedelta("6h")  # outcomes used to calibrate served ranges
+MIN_CAL_ROWS = 2000
 log = logging.getLogger("ripple.score")
 HORIZONS_MIN = (5, 10, 20)
 
@@ -112,9 +117,6 @@ def replay(
     start = on["fetched_at"].min() + pd.Timedelta(minutes=warmup_min)
     end = actual["actual"].max()
     issue_times = pd.date_range(start.ceil("min"), end, freq=f"{step_s}s")
-    # key by stop_sequence: loop routes serve the same stop twice in one trip
-    actual_key = actual.set_index(["trip_id", "stop_sequence"])["actual"]
-    actual_key = actual_key[~actual_key.index.duplicated()]
 
     rows = []
     for t in issue_times:
@@ -148,8 +150,7 @@ def replay(
     r = pd.concat(rows, ignore_index=True)
     assert_no_future(r, "position_known_at", "issued_at")
 
-    idx = pd.MultiIndex.from_frame(r[["trip_id", "stop_sequence"]])
-    r["actual"] = actual_key.reindex(idx).to_numpy()
+    r["actual"] = match_actual(r, actual)
     r = r.dropna(subset=["actual"])
     r = r[r["actual"] > r["issued_at"]]
     r["capmetro"], r["capmetro_made_at"] = in_force(official, r, "issued_at", with_made_at=True)
@@ -231,9 +232,9 @@ def head_to_head(r: pd.DataFrame, sources: dict[str, str]) -> dict:
         row = {"horizon_min": int(b), "n": int(len(g))}
         row.update({name: summarize(g[col]) for name, col in sources.items()})
         row["coverage_80"] = coverage(
-            g.loc[finite, "actual"].astype("int64"),
-            g.loc[finite, "low"].astype("int64"),
-            g.loc[finite, "high"].astype("int64"),
+            epoch_s(g.loc[finite, "actual"]),
+            epoch_s(g.loc[finite, "low"]),
+            epoch_s(g.loc[finite, "high"]),
         )
         row["mean_range_width_s"] = (
             round(float((g.loc[finite, "high"] - g.loc[finite, "low"]).dt.total_seconds().mean()), 1)
@@ -249,22 +250,36 @@ def head_to_head(r: pd.DataFrame, sources: dict[str, str]) -> dict:
                 fm = m & np.isfinite(r["range_s"])
                 by_cond.append({"condition": name, "n": int(m.sum()),
                                 **{name_: summarize(r.loc[m, col]) for name_, col in sources.items()},
-                                "coverage_80": coverage(r.loc[fm, "actual"].astype("int64"),
-                                                        r.loc[fm, "low"].astype("int64"),
-                                                        r.loc[fm, "high"].astype("int64")) if fm.any() else None})
+                                "coverage_80": coverage(epoch_s(r.loc[fm, "actual"]),
+                                                        epoch_s(r.loc[fm, "low"]),
+                                                        epoch_s(r.loc[fm, "high"])) if fm.any() else None})
     fin = np.isfinite(r["range_s"])
     latest = {}  # calibrator state at the end: multiples of band width, by predicted horizon
     for b, g in r[fin].groupby("pred_bucket"):
         latest[int(b)] = round(float(g["q_norm"].iloc[-1]), 4)
     return {
         "overall": {name: summarize(r[col]) for name, col in sources.items()},
-        "coverage_80": coverage(r.loc[fin, "actual"].astype("int64"), r.loc[fin, "low"].astype("int64"),
-                                r.loc[fin, "high"].astype("int64")),
+        "coverage_80": coverage(epoch_s(r.loc[fin, "actual"]), epoch_s(r.loc[fin, "low"]),
+                                epoch_s(r.loc[fin, "high"])),
         "by_horizon": by_h,
         "by_condition": by_cond,
         "latest_q_norm_by_predicted_horizon": latest,
         "speed_sources": r["main_source"].value_counts(normalize=True).round(3).to_dict(),
     }
+
+
+def scope_note(results: dict) -> str:
+    """Say plainly how far the result reaches: a sample, or one continuous recording."""
+    n = ((results.get("head_to_head") or {}).get("overall") or {}).get("ripple", {}).get("n", 0)
+    span = results.get("data_span_utc") or []
+    hours = (pd.Timestamp(span[1]) - pd.Timestamp(span[0])).total_seconds() / 3600 if len(span) == 2 else 0
+    if n < 50_000 or hours < 12:
+        return ("Sample-sized result from one recording window; it is not evidence for or against "
+                "Ripple. The real comparison needs weeks of data split by date.")
+    days = max(1, round(hours / 24))
+    return (f"Held-out result: {n:,} predictions over {hours:.0f} hours of one continuous recording "
+            f"({days} day{'s' if days > 1 else ''}), never used for training. It covers these days only; "
+            "weekday, weekend and weather patterns need weeks of data.")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -321,20 +336,42 @@ def main(argv: list[str] | None = None) -> None:
             gbm = ArrivalGBM(**params).fit(fit_rows)
             cal = pd.concat([cal, gbm.predict(cal)], axis=1)
             cal["pred_bucket"] = horizon_bucket((cal["predicted"] - cal["issued_at"]).dt.total_seconds() / 60)
+            # blend with CapMetro per horizon (models/blend.py); the calibration slice uses its own
+            # weights (it only warm-starts the range calibrator), the test period refits hourly
+            # from past outcomes only, exactly as serving does
+            ok = cal["capmetro"].notna()
+            cal_w = fit_weights(errors_s(cal.loc[ok, "ml_predicted"], cal.loc[ok, "actual"]),
+                                errors_s(cal.loc[ok, "capmetro"], cal.loc[ok, "actual"]), cal.loc[ok, "pred_bucket"])
+            cal[BAND] = blend_band(cal[BAND], cal["capmetro"], cal["pred_bucket"], cal_w)
             test = pd.concat([test, gbm.predict(test)], axis=1)
+            test["ml_model_predicted"] = test["ml_predicted"]
+            test["ml_model_err_s"] = (test["ml_model_predicted"] - test["actual"]).dt.total_seconds()
+            shift = rolling_blend(test) - test["ml_predicted"]
+            for c in BAND:
+                test[c] = test[c] + shift
             test["ml_err_s"] = (test["ml_predicted"] - test["actual"]).dt.total_seconds()
             test = add_ranges(test, "ml_low", "ml_high", cal=cal)
             results["split"].update({"fit_rows": int(len(fit_rows)), "calibration_rows": int(len(cal)),
                                      "calibration_from": str(cal_from)})
             results["head_to_head"] = head_to_head(
-                test, {"ripple": "ml_err_s", "physics": "ripple_err_s", "capmetro": "capmetro_err_s"}
+                test, {"ripple": "ml_err_s", "model_only": "ml_model_err_s", "physics": "ripple_err_s",
+                       "capmetro": "capmetro_err_s"}
             )
             results["feature_importance_s"] = gbm.importance(test)
             keep = ["issued_at", "trip_id", "stop_sequence", "actual", "predicted", "capmetro", "ml_predicted",
+                    "ml_model_predicted",
                     "ml_low", "ml_high", "bucket", "pred_bucket", "route_id"]
             test[keep].to_parquet(Path(args.lake) / "arrival_test_rows.parquet")  # for offline calibration work
             final = ArrivalGBM(**params).fit(r[r["actual"] <= r["issued_at"].max()])  # live: all outcomes
-            bundle = {"model": final, "q_norm": results["head_to_head"]["latest_q_norm_by_predicted_horizon"]}
+            # served ranges: a quantile over the last CAL_WINDOW of held-out outcomes, floored at
+            # the model's own band (the ACI end state above swings with the last hour's traffic)
+            recent = test[test["issued_at"] > test["issued_at"].max() - CAL_WINDOW]
+            q_serve = serving_q_norm(recent["actual"], recent["ml_low"], recent["ml_high"], recent["pred_bucket"])
+            ok = recent["capmetro"].notna()
+            w_serve = fit_weights(errors_s(recent.loc[ok, "ml_model_predicted"], recent.loc[ok, "actual"]),
+                                  errors_s(recent.loc[ok, "capmetro"], recent.loc[ok, "actual"]),
+                                  recent.loc[ok, "pred_bucket"])
+            bundle = {"model": final, "q_norm": q_serve, "blend_w": w_serve}
             reg = Registry(args.model.parent / "registry", args.model)
             version = reg.register(bundle, {
                 "kind": "arrival_gbm",
@@ -350,13 +387,34 @@ def main(argv: list[str] | None = None) -> None:
                              "capmetro_mae_s": results["head_to_head"]["overall"]["capmetro"]["mae_s"],
                              "coverage_80": results["head_to_head"]["coverage_80"]},
             })
-            # judge this run's recipe by its held-out model (gbm) and the champion only on
-            # rows issued after the champion's own training data ended: neither saw them
-            decision = reg.decide(version, test.assign(challenger_pred=test["ml_predicted"]),
-                                  lambda b, rows: b["model"].predict(rows)["ml_predicted"])
-            results["model_registry"] = {"version": version, "champion": reg.champion(), **decision.__dict__}
-            log.info("registry: %s -> %s (%s)", version, "PROMOTED" if decision.promoted else "kept champion",
-                     decision.reason)
+            # shadow hour: last run's model (waiting) vs the champion, on rows issued after the
+            # waiting model's training ended, so neither has seen them; this run's model waits
+            decision = reg.decide(r, lambda bnd, rows: bnd["model"].predict(rows)["ml_predicted"], exclude=version)
+            results["model_registry"] = {"registered": version, "champion": reg.champion(),
+                                         "decision": None if decision is None else decision.__dict__}
+            if decision is not None:
+                log.info("registry: %s -> %s (%s)", decision.challenger,
+                         "PROMOTED" if decision.promoted else "kept champion", decision.reason)
+            # recalibrate whichever model is live, on recent outcomes it has not trained on
+            champ = reg.champion()
+            if champ is not None:
+                through = pd.Timestamp(reg.card(champ)["trained_through"])
+                unseen = r[(r["issued_at"] > through) & r["actual"].notna()]
+                unseen = unseen[unseen["issued_at"] > unseen["issued_at"].max() - CAL_WINDOW] if len(unseen) else unseen
+                if len(unseen) >= MIN_CAL_ROWS:
+                    unseen = unseen[unseen["capmetro"].notna()]
+                    band = reg.load(champ)["model"].predict(unseen)
+                    w_live = fit_weights(errors_s(band["ml_predicted"], unseen["actual"]),
+                                         errors_s(unseen["capmetro"], unseen["actual"]), unseen["pred_bucket"])
+                    band = blend_band(band, unseen["capmetro"], unseen["pred_bucket"], w_live)
+                    q_live = serving_q_norm(unseen["actual"], band["ml_low"], band["ml_high"], unseen["pred_bucket"])
+                    note = f"{len(unseen)} unseen rows"
+                else:  # champion trained on everything so far: use the same recipe's held-out values
+                    q_live, w_live, note = q_serve, w_serve, "held-out rows of this run's recipe"
+                reg.recalibrate(q_live, note, blend_w=w_live)
+                results["model_registry"]["live_blend_w"] = w_live
+                results["model_registry"]["live_q_norm"] = q_live
+                results["model_registry"]["live_q_from"] = note
             scored = test.rename(columns={"ml_predicted": "ripple"})
         else:
             log.warning("too few rows for a time split (%d train, %d test)", len(train), len(test))
@@ -375,10 +433,7 @@ def main(argv: list[str] | None = None) -> None:
                 ignore_index=True,
             )
             lake.write_partitioned(long, "arrivals", args.lake)
-    results["note"] = (
-        "Sample-sized result from one recording window; it is not evidence for or against "
-        "Ripple. The real comparison needs weeks of data split by date."
-    )
+    results["note"] = scope_note(results)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(results, indent=2, default=str))
     print(json.dumps(results, indent=2, default=str))

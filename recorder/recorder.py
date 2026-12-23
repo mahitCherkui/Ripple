@@ -212,8 +212,21 @@ class Recorder:
                 log.warning("%s failed (%s); retry in %.0fs", feed.name, exc, backoff)
                 next_at = time.monotonic() + backoff
             # never drift: if a fetch took longer than the period, fetch again right away
-            self.stop.wait(max(0.0, next_at - time.monotonic()))
+            self._wait_until(next_at)
             next_at = max(next_at, time.monotonic())
+
+    def _wait_until(self, next_at: float) -> None:
+        """Wait for the next fetch, but never past the end of the recording.
+
+        Waits in short steps against the wall clock: the monotonic clock stops while a Mac
+        sleeps, so one long wait (the schedule feed's is a day) would outlive the deadline.
+        """
+        while not self.stop.is_set() and (left := next_at - time.monotonic()) > 0:
+            if self.until:
+                left = min(left, self.until - time.time())
+                if left <= 0:
+                    return
+            self.stop.wait(min(left, 30.0))
 
     def run(self) -> None:
         threads = [

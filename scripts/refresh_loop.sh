@@ -20,5 +20,5 @@ for i in $(seq 1 "$RUNS"); do
     [ -f docs/results/$f.json ] && cp docs/results/$f.json docs/results/history/${f}_$stamp.json
   done
   echo "[$stamp] exit $status ($log)" | tee -a data/logs/refresh.log
-  [ "$i" -lt "$RUNS" ] && sleep $((EVERY * 60))
+  if [ "$i" -lt "$RUNS" ]; then sleep $((EVERY * 60)); fi  # a bare && would make the loop exit 1
 done

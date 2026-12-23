@@ -22,7 +22,7 @@ import pandas as pd
 
 from pipeline.geo import MPS_TO_MPH, epoch_s
 from pipeline.gtfs import Schedule
-from pipeline.matching import MAX_SPEED_MPS
+from pipeline.matching import MAX_SPEED_MPS, trip_run
 
 log = logging.getLogger("ripple.speeds")
 
@@ -173,7 +173,7 @@ def actual_arrivals(matched: pd.DataFrame, schedule: Schedule) -> pd.DataFrame:
     """
     rows = []
     m = matched[~matched["off_route"]].sort_values(["vehicle_id", "trip_id", "ts"])
-    for (vehicle, trip), g in m.groupby(["vehicle_id", "trip_id"], sort=False):
+    for (vehicle, trip, _run), g in m.groupby(["vehicle_id", "trip_id", trip_run(m)], sort=False):
         try:
             stops = schedule.trip_stops(trip)
         except KeyError:

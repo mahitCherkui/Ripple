@@ -1,0 +1,42 @@
+no_graph: 260,100 parameters on mps, 23,974 training windows
+epoch   1   35.2s  train MAE 3.569  val MAE 3.253 (15/30/60 min: 2.80 / 3.26 / 3.92)  *
+epoch   2   33.9s  train MAE 3.420  val MAE 3.214 (15/30/60 min: 2.75 / 3.23 / 3.87)  *
+epoch   3   34.4s  train MAE 3.385  val MAE 3.209 (15/30/60 min: 2.76 / 3.21 / 3.86)  *
+epoch   4   34.1s  train MAE 3.364  val MAE 3.183 (15/30/60 min: 2.73 / 3.19 / 3.85)  *
+epoch   5   34.6s  train MAE 3.355  val MAE 3.169 (15/30/60 min: 2.70 / 3.19 / 3.84)  *
+epoch   6   34.8s  train MAE 3.339  val MAE 3.177 (15/30/60 min: 2.72 / 3.20 / 3.83)
+epoch   7   34.6s  train MAE 3.332  val MAE 3.157 (15/30/60 min: 2.69 / 3.18 / 3.82)  *
+epoch   8   35.0s  train MAE 3.325  val MAE 3.158 (15/30/60 min: 2.70 / 3.18 / 3.82)
+epoch   9   31.1s  train MAE 3.318  val MAE 3.161 (15/30/60 min: 2.70 / 3.18 / 3.81)
+epoch  10   33.4s  train MAE 3.313  val MAE 3.147 (15/30/60 min: 2.70 / 3.17 / 3.79)  *
+epoch  11   30.9s  train MAE 3.309  val MAE 3.151 (15/30/60 min: 2.69 / 3.17 / 3.81)
+epoch  12   28.2s  train MAE 3.301  val MAE 3.138 (15/30/60 min: 2.68 / 3.16 / 3.79)  *
+epoch  13   27.0s  train MAE 3.299  val MAE 3.144 (15/30/60 min: 2.69 / 3.16 / 3.79)
+epoch  14   32.8s  train MAE 3.294  val MAE 3.162 (15/30/60 min: 2.70 / 3.18 / 3.82)
+epoch  15   35.4s  train MAE 3.291  val MAE 3.127 (15/30/60 min: 2.68 / 3.15 / 3.77)  *
+epoch  16   34.2s  train MAE 3.286  val MAE 3.140 (15/30/60 min: 2.68 / 3.16 / 3.80)
+epoch  17   35.3s  train MAE 3.284  val MAE 3.165 (15/30/60 min: 2.69 / 3.18 / 3.84)
+epoch  18   35.9s  train MAE 3.280  val MAE 3.122 (15/30/60 min: 2.68 / 3.14 / 3.75)  *
+epoch  19   36.0s  train MAE 3.277  val MAE 3.119 (15/30/60 min: 2.67 / 3.14 / 3.75)  *
+epoch  20   34.9s  train MAE 3.274  val MAE 3.137 (15/30/60 min: 2.68 / 3.16 / 3.78)
+epoch  21   35.7s  train MAE 3.271  val MAE 3.119 (15/30/60 min: 2.67 / 3.14 / 3.76)
+epoch  22   36.6s  train MAE 3.267  val MAE 3.135 (15/30/60 min: 2.68 / 3.16 / 3.78)
+epoch  23   37.7s  train MAE 3.264  val MAE 3.133 (15/30/60 min: 2.69 / 3.15 / 3.77)
+epoch  24   35.5s  train MAE 3.264  val MAE 3.119 (15/30/60 min: 2.68 / 3.14 / 3.76)
+epoch  25   29.5s  train MAE 3.260  val MAE 3.108 (15/30/60 min: 2.66 / 3.13 / 3.75)  *
+epoch  26   28.4s  train MAE 3.256  val MAE 3.117 (15/30/60 min: 2.67 / 3.14 / 3.76)
+epoch  27   28.6s  train MAE 3.256  val MAE 3.117 (15/30/60 min: 2.66 / 3.14 / 3.76)
+epoch  28   28.0s  train MAE 3.252  val MAE 3.123 (15/30/60 min: 2.67 / 3.14 / 3.77)
+epoch  29   28.2s  train MAE 3.251  val MAE 3.121 (15/30/60 min: 2.67 / 3.14 / 3.77)
+epoch  30   29.8s  train MAE 3.247  val MAE 3.108 (15/30/60 min: 2.67 / 3.13 / 3.74)
+epoch  31   29.1s  train MAE 3.246  val MAE 3.113 (15/30/60 min: 2.67 / 3.14 / 3.75)
+epoch  32   30.1s  train MAE 3.243  val MAE 3.101 (15/30/60 min: 2.66 / 3.12 / 3.73)  *
+epoch  33   29.9s  train MAE 3.240  val MAE 3.107 (15/30/60 min: 2.66 / 3.13 / 3.75)
+epoch  34   28.9s  train MAE 3.242  val MAE 3.093 (15/30/60 min: 2.66 / 3.11 / 3.72)  *
+epoch  35   28.5s  train MAE 3.239  val MAE 3.111 (15/30/60 min: 2.67 / 3.13 / 3.74)
+epoch  36   28.2s  train MAE 3.239  val MAE 3.105 (15/30/60 min: 2.66 / 3.12 / 3.74)
+epoch  37   27.9s  train MAE 3.236  val MAE 3.106 (15/30/60 min: 2.66 / 3.13 / 3.74)
+epoch  38   28.0s  train MAE 3.236  val MAE 3.106 (15/30/60 min: 2.66 / 3.13 / 3.74)
+epoch  39   28.0s  train MAE 3.236  val MAE 3.105 (15/30/60 min: 2.66 / 3.13 / 3.74)
+epoch  40   28.1s  train MAE 3.235  val MAE 3.106 (15/30/60 min: 2.66 / 3.13 / 3.74)
+best val MAE 3.093 → research/metr_la/checkpoints/no_graph.pt

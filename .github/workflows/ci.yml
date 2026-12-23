@@ -28,6 +28,46 @@ jobs:
           python -m pipeline.build --raw data/sample/raw --lake /tmp/lake
           python -m evaluation.score_arrivals --raw data/sample/raw --lake /tmp/lake --out /tmp/arrivals.json --model /tmp/arrival_gbm.pkl
 
+  backend:
+    # Java API: warnings are errors; the end-to-end API tests also run in the python job
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: javac -Xlint:all -Werror --release 11 -d /tmp/api backend/src/ripple/*.java
+
+  engine:
+    # Go engine: routing algorithms must agree, incremental answers must equal full reruns
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: engine/go.mod
+          cache: false
+      - run: test -z "$(gofmt -l .)" && go vet ./... && go test -race ./...
+        working-directory: engine
+
+  docker:
+    # Build both images and smoke-test the API container on a tiny export
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t ripple-python .
+      - run: docker build -t ripple-api -f backend/Dockerfile .
+      - run: docker run --rm ripple-python python -c "import evaluation.live, models.registry, evaluation.contract"
+      - name: API container serves a tiny export
+        run: |
+          mkdir -p /tmp/d/export/v1
+          echo '[{"stop_id":"A","stop_name":"x","lat":30.27,"lon":-97.74}]' > /tmp/d/export/v1/stops.json
+          echo '{"generated_at":"x","status":"ok"}' > /tmp/d/export/v1/live.json
+          docker run -d --name api -p 8080:8080 -v /tmp/d:/data:ro ripple-api
+          for i in $(seq 1 20); do curl -fs localhost:8080/v1/health && break; sleep 1; done
+          curl -fs "localhost:8080/v1/stops/nearby?lat=30.27&lon=-97.74" | grep -q '"A"'
+
   feeds:
     # Live feed check once a day: catches CapMetro or the city changing a feed.
     if: github.event_name == 'schedule'

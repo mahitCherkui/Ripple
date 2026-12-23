@@ -13,6 +13,8 @@ import logging
 import time
 from pathlib import Path
 
+import pandas as pd
+
 from pipeline import lake, parse
 from pipeline.gtfs import Schedule
 from pipeline.matching import RouteProjectionMatcher
@@ -54,7 +56,13 @@ def build(raw: Path, lake_root: Path, streets: Path | None = None) -> dict:
     stats["matched_pings"] = len(matched)
     stats["off_route_pct"] = round(100 * float(matched["off_route"].mean()), 2)
 
-    segments = build_segments(schedule, sorted(matched["shape_id"].unique()))
+    # Shapes buses have driven, plus every shape scheduled from the first recorded day to two
+    # days past the last: weekend and holiday trips use shapes a weekday never shows, and the
+    # live loop can only predict a trip whose shape has segments.
+    days = pd.date_range(matched["date"].min(), matched["date"].max(), freq="D").union(
+        pd.date_range(matched["date"].max(), periods=3, freq="D"))
+    shapes = set(matched["shape_id"].dropna()) | schedule.shapes_in_service(days.strftime("%Y%m%d"))
+    segments = build_segments(schedule, sorted(shapes))
     segments.to_parquet(lake_root / "segments.parquet", index=False)
     stats["segments"] = len(segments)
 

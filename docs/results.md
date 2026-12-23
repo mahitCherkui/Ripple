@@ -5,48 +5,134 @@ below was measured by a script in this repo. Re-run `make results` after new dat
 
 ## 1. Bus arrivals: Ripple vs CapMetro
 
-Recording: 2026-12-17 22:47:50+00:00 to 2026-12-18 04:10:40+00:00 UTC, 245 buses, 1126 trips, 26,315 real stop arrivals (interpolated between GPS fixes).
+Recording: 2026-12-17 22:47:50+00:00 to 2026-12-23 05:02:57+00:00 UTC, 314 buses, 7833 trips, 190,553 real stop arrivals (interpolated between GPS fixes).
 
 **How good is CapMetro's own prediction?** (error = predicted − actual; negative = said too early)
 
 | Before arrival | n | MAE s | Median s | 90th pct s | Bias s |
 |---|---|---|---|---|---|
-| 5 min before | 23085 | 83.0 | 66.0 | 168.8 | -46.2 |
-| 10 min before | 20981 | 126.7 | 102.5 | 262.3 | -82.7 |
-| 20 min before | 19247 | 184.7 | 142.4 | 404.3 | -137.7 |
+| 5 min before | 156591 | 80.2 | 62.8 | 164.8 | -46.4 |
+| 10 min before | 138733 | 119.4 | 95.0 | 249.5 | -81.1 |
+| 20 min before | 128319 | 164.3 | 124.4 | 360.0 | -122.4 |
 
-**Ripple vs CapMetro, head to head** on identical (time, trip, stop) predictions issued after 2026-12-18 01:42:00+00:00 (train rows 329,291, test rows 249,341). *Ripple* is the trained model; *physics* is the segment travel-time model it corrects.
+**Ripple vs CapMetro, head to head** on identical (time, trip, stop) predictions issued after 2026-12-19 03:34:00+00:00 (train rows 2,634,131, test rows 1,782,239). *Ripple* is the trained model; *physics* is the segment travel-time model it corrects.
 
 | Horizon | n | Ripple MAE s | Physics MAE s | CapMetro MAE s | 80% range coverage | Range width s |
 |---|---|---|---|---|---|---|
-| 0 min | 31340 | 45.9 | 45.3 | 40.9 | 0.79 | 178.6 |
-| 5 min | 35873 | 78.0 | 87.6 | 73.6 | 0.79 | 319.6 |
-| 10 min | 56068 | 114.4 | 146.9 | 116.3 | 0.81 | 544.8 |
-| 20 min | 57363 | 142.4 | 253.2 | 151.4 | 0.82 | 758.2 |
-| 30 min | 59214 | 183.9 | 355.7 | 225.7 | 0.81 | 962.8 |
-| **all** | 249341 | 131.5 | 225.0 | 146.6 | 0.80 | – |
+| 0 min | 206741 | 37.1 | 46.3 | 42.5 | 0.80 | 153.5 |
+| 5 min | 236818 | 67.5 | 87.6 | 74.5 | 0.76 | 253.4 |
+| 10 min | 376607 | 98.2 | 141.3 | 115.1 | 0.81 | 424.3 |
+| 20 min | 401898 | 124.4 | 227.2 | 153.6 | 0.84 | 570.7 |
+| 30 min | 487391 | 155.4 | 329.1 | 209.3 | 0.84 | 691.5 |
+| **all** | 1782239 | 115.4 | 220.7 | 144.5 | 0.81 | – |
 
-Permutation importance (MAE increase when shuffled): capmetro_tt_s (+626.4 s), physics_tt_s (+32.5 s), route_code (+12.5 s), sched_tt_s (+7.4 s), recent_share (+3.6 s), stops_ahead (+3.5 s).
+**When there is a crash on the path ahead** (an incident listed active at issue time within 250 m of a stop the bus must pass):
+
+| Condition | n | Ripple MAE s | CapMetro MAE s | 80% range coverage |
+|---|---|---|---|---|
+| crash on the path ahead | 50031 | 140.1 | 180.6 | 0.84 |
+| no crash on the path | 1732208 | 114.7 | 143.4 | 0.81 |
+
+Permutation importance (MAE increase when shuffled): capmetro_tt_s (+627.2 s), sched_tt_s (+45.0 s), physics_tt_s (+26.9 s), route_code (+5.0 s), delay_now_s (+2.8 s), stops_ahead (+1.7 s).
+
+### Live, as served (not a replay)
+
+Predictions **actually served** by the 15-second live loop, logged once a minute before the bus arrived; ledger intact: True (2186 files). Served 2026-12-18 06:10:41.599000+00:00 to 2026-12-23 05:02:36.029000+00:00 UTC.
+
+| Horizon | n | Ripple MAE s | CapMetro MAE s | 80% range coverage |
+|---|---|---|---|---|
+| 0 min | 397126 | 37.4 | 44.1 | 0.84 |
+| 5 min | 503497 | 67.3 | 74.5 | 0.81 |
+| 10 min | 908556 | 96.8 | 111.6 | 0.75 |
+| 20 min | 961564 | 124.4 | 150.9 | 0.74 |
+| 30 min | 1295106 | 151.5 | 196.3 | 0.70 |
+| **all** | 4715970 | 129.2 | 156.8 | 0.75 |
+
+**Ranges since 2026-12-18 15:30 UTC**: 0.82 covered over 3279193 predictions (0.85 at 0+ min, 0.82 at 5+ min, 0.83 at 10+ min, 0.82 at 20+ min, 0.81 at 30+ min). Before that a calibration bug made long-range predictions about 30 s wide and 0.36 were covered. The table above counts both.
+
+**Last six settled hours** (1189430 predictions): Ripple MAE 128.7 s vs CapMetro 156.7 s, 80% range coverage 0.83. The whole-period row above also counts hours served before later fixes.
+
+By hour of issue (Austin time). *Settling* hours are still waiting on long trips to arrive.
+
+| Hour | n | Ripple MAE s | CapMetro MAE s | Ripple median s | CapMetro median s | 80% coverage |
+|---|---|---|---|---|---|---|
+| 12-18 00:00 | 13137 | 120.8 | 113.0 | 81.1 | 65.3 | 0.69 |
+| 12-18 01:00 | 6544 | 99.9 | 126.0 | 77.6 | 90.8 | 0.35 |
+| 12-18 02:00 | 9003 | 125.4 | 152.2 | 67.1 | 88.5 | 0.38 |
+| 12-18 03:00 | 7627 | 85.7 | 111.4 | 60.2 | 80.5 | 0.35 |
+| 12-18 04:00 | 6507 | 94.2 | 98.0 | 74.7 | 81.5 | 0.30 |
+| 12-18 05:00 | 44110 | 108.7 | 112.3 | 78.9 | 70.2 | 0.34 |
+| 12-18 06:00 | 140195 | 116.5 | 138.2 | 79.8 | 91.2 | 0.35 |
+| 12-18 07:00 | 183548 | 116.6 | 128.5 | 83.1 | 82.3 | 0.34 |
+| 12-18 08:00 | 185319 | 120.1 | 133.9 | 87.0 | 86.4 | 0.34 |
+| 12-18 09:00 | 187208 | 122.3 | 147.7 | 84.5 | 99.0 | 0.62 |
+| 12-18 10:00 | 191054 | 129.6 | 155.3 | 85.4 | 99.0 | 0.85 |
+| 12-18 11:00 | 157410 | 137.2 | 172.2 | 80.8 | 107.8 | 0.79 |
+| 12-18 12:00 | 174708 | 146.7 | 187.1 | 87.5 | 115.1 | 0.77 |
+| 12-18 13:00 | 135000 | 155.7 | 201.0 | 93.3 | 127.8 | 0.75 |
+| 12-18 14:00 | 86881 | 151.0 | 210.7 | 100.2 | 150.0 | 0.77 |
+| 12-18 15:00 | 78999 | 179.2 | 226.8 | 103.8 | 137.9 | 0.79 |
+| 12-18 16:00 | 137649 | 160.4 | 201.7 | 109.7 | 132.5 | 0.82 |
+| 12-18 17:00 | 64494 | 136.0 | 137.1 | 87.5 | 88.7 | 0.81 |
+| 12-18 18:00 | 69613 | 151.3 | 194.3 | 100.2 | 127.7 | 0.86 |
+| 12-18 19:00 | 114026 | 135.4 | 180.6 | 92.9 | 123.3 | 0.83 |
+| 12-18 20:00 | 145792 | 123.5 | 160.1 | 81.6 | 109.5 | 0.84 |
+| 12-18 21:00 | 142703 | 126.4 | 163.8 | 80.8 | 101.9 | 0.81 |
+| 12-18 22:00 | 124973 | 119.4 | 146.5 | 76.2 | 95.3 | 0.77 |
+| 12-18 23:00 | 49865 | 101.6 | 116.5 | 67.5 | 77.0 | 0.80 |
+| 12-19 00:00 | 438 | 71.5 | 81.6 | 42.5 | 43.0 | 0.81 |
+| 12-19 04:00 | 35 | 23.0 | 42.7 | 20.5 | 33.0 | 0.83 |
+| 12-19 10:00 | 20181 | 146.9 | 169.8 | 84.5 | 96.4 | 0.79 |
+| 12-19 11:00 | 176027 | 146.6 | 166.1 | 95.2 | 109.2 | 0.80 |
+| 12-19 12:00 | 79745 | 136.0 | 148.8 | 82.2 | 91.1 | 0.82 |
+| 12-19 13:00 | 1680 | 58.0 | 57.6 | 35.8 | 36.3 | 0.84 |
+| 12-19 15:00 | 2223 | 65.1 | 73.2 | 42.4 | 52.3 | 0.83 |
+| 12-22 11:00 | 84541 | 117.2 | 142.4 | 80.1 | 97.9 | 0.84 |
+| 12-22 12:00 | 247267 | 118.6 | 148.1 | 82.0 | 98.5 | 0.86 |
+| 12-22 13:00 | 138125 | 111.6 | 129.0 | 78.0 | 80.1 | 0.84 |
+| 12-22 14:00 | 23859 | 179.5 | 216.9 | 116.5 | 135.3 | 0.82 |
+| 12-22 15:00 | 183058 | 120.2 | 131.3 | 89.1 | 87.9 | 0.84 |
+| 12-22 16:00 | 169628 | 133.3 | 143.1 | 96.4 | 93.9 | 0.80 |
+| 12-22 17:00 | 167097 | 149.8 | 166.0 | 97.0 | 96.6 | 0.81 |
+| 12-22 18:00 | 222765 | 137.8 | 179.0 | 90.1 | 116.6 | 0.84 |
+| 12-22 19:00 | 215882 | 123.7 | 155.1 | 76.7 | 99.6 | 0.84 |
+| 12-22 20:00 | 202606 | 122.6 | 155.6 | 78.8 | 108.1 | 0.82 |
+| 12-22 21:00 | 207005 | 111.2 | 140.5 | 71.2 | 91.8 | 0.86 |
+| 12-22 22:00 *settling* | 117217 | 85.4 | 110.0 | 59.1 | 75.4 | 0.84 |
+| 12-22 23:00 *settling* | 226 | 27.7 | 29.8 | 16.9 | 17.5 | 0.82 |
+
+### Drift (newest hour vs the rest)
+
+Status **watch**: newest hour (2026-12-23 04:02:00+00:00 to 2026-12-23 05:02:00+00:00 UTC, 74357 rows) vs everything before it. Ripple's lead over CapMetro at the reference horizon mix: 0.2005 before, 0.2534 latest (ok).
+
+| Model input | PSI | Level |
+|---|---|---|
+| recent_share | 0.01 | ok |
+| stops_ahead | 0.01 | ok |
+| pace_ratio | 0.02 | ok |
+| delay_now_s | 0.13 | watch |
+| crash_on_path | 0.00 | ok |
+| horizon_min | 0.11 | watch |
 
 ### Ablation (physics model only)
 
 | Physics-model variant | MAE s | CapMetro MAE s (same rows) |
 |---|---|---|
-| full (recent speeds + dwell) | 229.6 | 181.1 |
-| no recent speeds (timetable only) | 234.5 | 183.0 |
-| no dwell | 234.0 | 182.3 |
-| plus trip pace | 319.4 | 174.5 |
-| timetable x trip pace | 343.3 | 176.5 |
+| full (recent speeds + dwell) | 216.8 | 155.3 |
+| no recent speeds (timetable only) | 219.5 | 156.4 |
+| no dwell | 228.3 | 156.9 |
+| plus trip pace | 312.7 | 151.8 |
+| timetable x trip pace | 339.1 | 153.0 |
 
 ## 2. Street-speed forecasts
 
-Austin bus-GPS speeds, test from 2026-12-18 01:45:00+00:00 (MAE, mph):
+Austin bus-GPS speeds, test from 2026-12-19 03:35:00+00:00 (MAE, mph):
 
 | Horizon | n | Same as now | Usual for this hour | Blend |
 |---|---|---|---|---|
-| 15 min | 5585 | 6.4 | 7.0 | 6.0 |
-| 30 min | 4357 | 6.6 | 7.0 | 6.2 |
-| 60 min | 2595 | 6.7 | 7.0 | 6.3 |
+| 15 min | 44575 | 6.4 | 7.6 | 6.0 |
+| 30 min | 38919 | 6.5 | 7.5 | 6.1 |
+| 60 min | 32165 | 6.5 | 7.4 | 6.1 |
 
 **METR-LA benchmark** (207 Los Angeles freeway sensors; test-set MAE in mph; trained on the Apple GPU, arm64 Darwin, torch 2.16.0, device mps):
 
@@ -77,15 +163,20 @@ Hyperparameters chosen on the last 6 training months (never the test set): `{'mi
 
 ## 4. What did real crashes cost buses?
 
-5 of 82 incidents measured (synthetic control on 15-min blocks (donors >= 1 mile away, 2 h pre-window), placebo-in-space range).
+51 of 430 incidents measured (synthetic control on 15-min blocks (donors >= 1 mile away, 2 h pre-window), placebo-in-space range).
 
 | Where | Type | Bus-minutes lost | Placebo range | Segments |
 |---|---|---|---|---|
-| E 5th St / E Cesar Chavez St | Crash Service | 3.3 | -4.1 to 15.2 | 8 |
-| 2101 W BEN WHITE BLVD SVRD EB | Crash Service | 1.6 | -51.4 to 24.9 | 11 |
-| 0 N Ih 35 Sb To Parmer Ramp | Crash Urgent | -0.00 | -10.5 to 1.5 | 1 |
-| 0 N Ih 35 Sb To E 49th St Ramp | Crash Service | -1.0 | -2.8 to 1.7 | 4 |
-| 1300-1350 E Riverside Dr | Traffic Hazard | -1.6 | -11.8 to 3.1 | 7 |
+| 6709 Bluff Springs Rd | Crash Urgent | 46.6 | 16.9 to 52.9 | 7 |
+| Menchaca Rd / W Ben White Blvd Svrd Eb | Traffic Hazard | 11.4 | -34.4 to 18.1 | 12 |
+| 8918-9199 N Lamar Blvd | Crash Urgent | 10.4 | 8.9 to 11.0 | 2 |
+| E BEN WHITE BLVD SVRD WB / WOODWARD ST | Crash Urgent | 9.5 | 5.8 to 13.5 | 7 |
+| S Congress Ave / E Stassney Ln | Crash Urgent | 8.5 | -6.8 to 16.9 | 9 |
+| 1701-1903 E William Cannon Dr | Crash Urgent | 7.6 | 2.3 to 11.1 | 6 |
+| Airport Blvd / N Lamar Blvd | Traffic Hazard | 6.1 | -37.9 to 22.8 | 12 |
+| RUTHERFORD LN / CAMERON RD | Crash Urgent | 5.9 | -1.1 to 20.8 | 8 |
+| San Jacinto Blvd / E Martin Luther King Jr Blvd | Crash Urgent | 5.2 | -11.2 to 12.5 | 11 |
+| Northcross Dr / Burnet Rd | Crash Urgent | 4.7 | -43.5 to 22.4 | 6 |
 
 Method check on a synthetic rain day with a known effect of zero (`tests/test_placebo.py`):
 synthetic control's median estimate is ≈ 0 and its range contains zero ≥ 60% of the time; the

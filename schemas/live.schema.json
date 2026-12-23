@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ripple.local/schemas/v1/live.schema.json",
+  "title": "Live serving loop status (live.json)",
+  "type": "object",
+  "properties": {
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string"
+    },
+    "data_as_of": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "data_age_s": {
+      "type": "number"
+    },
+    "tick_s": {
+      "type": "number"
+    },
+    "steps_s": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "buses": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "stops_with_arrivals": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "active_incidents": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "model": {
+      "enum": [
+        "trained",
+        "physics only"
+      ]
+    },
+    "logged": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "generated_at",
+    "status"
+  ],
+  "additionalProperties": true
+}

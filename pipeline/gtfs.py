@@ -104,6 +104,20 @@ class Schedule:
     def _shape_groups(self) -> dict[str, pd.DataFrame]:
         return dict(tuple(self.shapes.groupby("shape_id", sort=False)))
 
+    def shapes_in_service(self, dates) -> set[str]:
+        """Shapes of trips that run on any of these local dates (YYYY-MM-DD or YYYYMMDD).
+
+        CapMetro publishes service days in calendar_dates only. A feed without it gives no
+        shapes here, and callers fall back to the shapes they have seen buses drive.
+        """
+        f = self.root / "calendar_dates.parquet"
+        if not f.exists():
+            return set()
+        cal = pd.read_parquet(f)
+        days = {str(d).replace("-", "") for d in dates}
+        on = cal[(cal["exception_type"].astype(str) == "1") & cal["date"].astype(str).isin(days)]
+        return set(self.trips.loc[self.trips["service_id"].isin(on["service_id"]), "shape_id"])
+
     def polyline(self, shape_id: str) -> Polyline:
         cache = self.__dict__.setdefault("_polylines", {})
         if shape_id not in cache:

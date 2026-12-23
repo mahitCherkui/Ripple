@@ -26,6 +26,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from evaluation.export import iso
 from models.impact import SyntheticControl, travel_minutes
 from pipeline import lake
 from pipeline.geo import haversine_m
@@ -129,7 +130,7 @@ def run(lake_root: Path) -> dict:
     for c in incidents.itertuples(index=False):
         near = near_of[c.incident_id]
         base = {"incident_id": c.incident_id, "issue": c.issue, "address": c.address,
-                "start": str(c.start), "end": str(c.end), "segments_near": len(near)}
+                "start": iso(c.start), "end": iso(c.end), "segments_near": len(near)}
         if not near:
             rows.append(base | {"status": "no bus segment within 250 m"})
             continue
@@ -168,7 +169,7 @@ def run(lake_root: Path) -> dict:
                             "segments": sorted(per_seg, key=lambda s: -s["bus_minutes_lost"])})
     measured = sorted((r for r in rows if r["status"] == "measured"), key=lambda r: -r["bus_minutes_lost"])
     return {
-        "data_span_utc": [str(data_start), str(data_end)],
+        "data_span_utc": [iso(data_start), iso(data_end)],
         "incidents_seen": len(rows),
         "measured": len(measured),
         "ranking_by_bus_minutes_lost": measured,

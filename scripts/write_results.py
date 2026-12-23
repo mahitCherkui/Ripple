@@ -100,7 +100,52 @@ def live_section() -> str:
                     [[f"{b['horizon_min']} min", b["n"], b["ripple_mae_s"], b["capmetro_mae_s"], b["coverage_80"]]
                      for b in v["by_horizon"]]
                     + [["**all**", o["ripple"]["n"], o["ripple"]["mae_s"], o["capmetro"]["mae_s"],
-                        v.get("coverage_80")]]))
+                        v.get("coverage_80")]])
+            + live_repair(v) + live_recent(v) + live_hours(v))
+
+
+def live_repair(v: dict) -> str:
+    r = v.get("ranges_since_repair") or {}
+    if not r.get("n"):
+        return ""
+    far = ", ".join(f"{fmt(c)} at {b}+ min" for b, c in r["by_horizon"].items())
+    return (f"\n\n**Ranges since {r['from_utc'][:16]} UTC**: {fmt(r['coverage_80'])} covered over {fmt(r['n'])} "
+            f"predictions ({far}). Before that a calibration bug made long-range predictions about 30 s wide and "
+            f"{fmt(r['before'])} were covered. The table above counts both.")
+
+
+def live_recent(v: dict) -> str:
+    r = v.get("recent") or {}
+    if not r.get("n"):
+        return ""
+    return (f"\n\n**Last six settled hours** ({fmt(r['n'])} predictions): Ripple MAE {fmt(r['ripple_mae_s'])} s vs "
+            f"CapMetro {fmt(r['capmetro_mae_s'])} s, 80% range coverage {fmt(r['coverage_80'])}. The whole-period "
+            f"row above also counts hours served before later fixes.")
+
+
+def live_hours(v: dict) -> str:
+    hrs = v.get("by_hour") or []
+    if not hrs:
+        return ""
+    return ("\n\nBy hour of issue (Austin time). *Settling* hours are still waiting on long trips to arrive.\n\n"
+            + table(["Hour", "n", "Ripple MAE s", "CapMetro MAE s", "Ripple median s", "CapMetro median s",
+                     "80% coverage"],
+                    [[h["hour_local"][5:16].replace("T", " ") + (" *settling*" if h["settling"] else ""), h["n"],
+                      h["ripple_mae_s"], h["capmetro_mae_s"], h["ripple_median_ae_s"],
+                      h["capmetro_median_ae_s"], h["coverage_80"]] for h in hrs]))
+
+
+def drift_section() -> str:
+    d = load("drift")
+    if not d:
+        return "_Not computed yet._"
+    p = d["performance"]
+    rows = [[c, v["psi"], v["level"]] for c, v in d["input_psi"].items()]
+    return (f"Status **{d['status']}**: newest hour ({d['window']['from']} to {d['window']['to']} UTC, "
+            f"{d['window']['rows']} rows) vs everything before it. Ripple's lead over CapMetro at the "
+            f"reference horizon mix: {p['lead_over_capmetro_reference']} before, "
+            f"{p['lead_over_capmetro_latest']} latest ({p['level']}).\n\n"
+            + table(["Model input", "PSI", "Level"], rows))
 
 
 def ablation_section() -> str:
@@ -190,6 +235,10 @@ below was measured by a script in this repo. Re-run `make results` after new dat
 ### Live, as served (not a replay)
 
 {live_section()}
+
+### Drift (newest hour vs the rest)
+
+{drift_section()}
 
 ### Ablation (physics model only)
 

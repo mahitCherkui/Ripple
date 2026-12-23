@@ -30,6 +30,19 @@ MAX_SPEED_MPS = 35.8  # 80 mph: anything faster between two fixes is not a city 
 BACKTRACK_TOLERANCE_M = 30.0  # GPS noise can put a stopped bus a few metres "behind"
 
 
+RUN_GAP_S = 3 * 3600
+
+
+def trip_run(pings: pd.DataFrame) -> pd.Series:
+    """Number the separate runs of each (vehicle, trip). Rows must be sorted by both, then ts.
+
+    Trip ids repeat every service day. When the same bus drives the same trip again, it is a
+    new run from the start of the route, not a bus that jumped backwards.
+    """
+    gap = pings.groupby(["vehicle_id", "trip_id"], sort=False)["ts"].diff().dt.total_seconds()
+    return (gap > RUN_GAP_S).cumsum().rename("run")
+
+
 @dataclass
 class RouteProjectionMatcher:
     schedule: Schedule
@@ -67,7 +80,8 @@ class RouteProjectionMatcher:
         pings = pings.dropna(subset=["trip_id"])
         pings = pings.sort_values(["vehicle_id", "trip_id", "ts"])
         parts, unknown = [], 0
-        for (_vehicle, trip), g in pings.groupby(["vehicle_id", "trip_id"], sort=False):
+        runs = pings.groupby(["vehicle_id", "trip_id", trip_run(pings)], sort=False)
+        for (_vehicle, trip, _run), g in runs:
             shape_id = self.schedule.shape_of(trip)
             if shape_id is None:
                 unknown += 1

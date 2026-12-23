@@ -102,33 +102,81 @@ class Registry:
                 shutil.rmtree(self.root / v, ignore_errors=True)
 
     # ------------------------------------------------------------------ promotion
-    def decide(self, challenger: str, scored: pd.DataFrame, predict_champion) -> Decision:
-        """Promote `challenger` if it is at least as good as the champion on fresh rows.
+    def _decided(self) -> set[str]:
+        f = self.root / "decisions.jsonl"
+        if not f.exists():
+            return set()
+        return {json.loads(line)["challenger"] for line in f.read_text().splitlines() if line.strip()}
 
-        scored: held-out rows with columns issued_at, actual and challenger_pred (the
-        challenger's held-out prediction). predict_champion(bundle, rows) -> predicted times.
+    def decide(self, rows: pd.DataFrame, predict, exclude: str | None = None) -> Decision | None:
+        """Shadow-hour champion/challenger: judge a waiting challenger on rows neither saw.
+
+        A model registered last hour was trained through its `trained_through`; the champion
+        through an earlier time. Rows issued after the challenger's cut-off (with observed
+        arrivals) are therefore unseen by both, and the comparison is like for like: the
+        challenger itself, not an older stand-in for it. The newest waiting challenger with
+        enough such rows is judged; older waiting ones are superseded. `exclude` (the model
+        registered this run, trained on everything) waits for next hour.
+
+        rows: issued_at, actual and model inputs. predict(bundle, rows) -> predicted times.
+        Returns None when nothing is ready to judge.
         """
         champ = self.champion()
+        waiting = [v for v in self.versions() if v not in self._decided() and v != champ and v != exclude]
         if champ is None or not (self.root / champ).exists():
-            d = Decision(True, "no champion yet", challenger, None, 0, None, None)
-        else:
-            trained_through = pd.Timestamp(self.card(champ)["trained_through"])
-            fresh = scored[scored["issued_at"] > trained_through]
+            if not waiting and exclude is None:
+                return None
+            first = waiting[-1] if waiting else exclude
+            d = Decision(True, "no champion yet", first, None, 0, None, None)
+            self._set_champion(first)
+            self._log(d)
+            return d
+        decision = None
+        for v in reversed(waiting):  # newest first
+            through = pd.Timestamp(self.card(v)["trained_through"])
+            fresh = rows[(rows["issued_at"] > through) & rows["actual"].notna()]
+            if decision is not None:
+                self._log(Decision(False, f"superseded by {decision.challenger}", v, champ, 0, None, None))
+                continue
             if len(fresh) < MIN_FRESH_ROWS:
-                d = Decision(False, f"only {len(fresh)} fresh rows; keeping champion", challenger, champ,
-                             len(fresh), None, None)
-            else:
-                y = fresh["actual"]
-                ch = float((fresh["challenger_pred"] - y).dt.total_seconds().abs().mean())
-                cp = float((predict_champion(self.load(champ), fresh) - y).dt.total_seconds().abs().mean())
-                ok = np.isfinite(ch) and (not np.isfinite(cp) or ch <= cp)
-                d = Decision(bool(ok), "challenger at least as accurate" if ok else "champion more accurate",
-                             challenger, champ, len(fresh), round(ch, 2), round(cp, 2))
-        if d.promoted:
-            self._set_champion(challenger)
-        self._log(d)
+                continue  # not enough unseen outcomes yet: keep waiting
+            y = fresh["actual"]
+            ch = float((predict(self.load(v), fresh) - y).dt.total_seconds().abs().mean())
+            cp = float((predict(self.load(champ), fresh) - y).dt.total_seconds().abs().mean())
+            ok = np.isfinite(ch) and (not np.isfinite(cp) or ch <= cp)
+            decision = Decision(bool(ok), "challenger at least as accurate" if ok else "champion more accurate",
+                                v, champ, len(fresh), round(ch, 2), round(cp, 2))
+            if ok:
+                self._set_champion(v)
+            self._log(decision)
         self.prune()
-        return d
+        return decision
+
+    def recalibrate(self, q_norm: dict, note: str, blend_w: dict | None = None) -> None:
+        """Replace the live model's range calibration without changing the model.
+
+        Calibration drifts faster than the model: it is refreshed every hour for whichever
+        model is live, from recent outcomes that model has not trained on.
+        """
+        champ = self.champion()
+        if champ is None or not q_norm:
+            return
+        bundle = self.load(champ)
+        bundle["q_norm"] = {int(k): float(v) for k, v in q_norm.items()}
+        if blend_w is not None:  # per-horizon weight on the model vs CapMetro (models/blend.py)
+            bundle["blend_w"] = {int(k): float(v) for k, v in blend_w.items()}
+        d = self.root / champ
+        tmp = d / "model.pkl.tmp"
+        with open(tmp, "wb") as fh:
+            pickle.dump(bundle, fh)
+        tmp.replace(d / "model.pkl")
+        card = self.card(champ)
+        card.setdefault("calibrations", []).append(
+            {"at": datetime.now(UTC).isoformat(), "q_norm": bundle["q_norm"], "blend_w": bundle.get("blend_w"),
+             "note": note})
+        card["calibrations"] = card["calibrations"][-48:]
+        (d / "card.json").write_text(json.dumps(card, indent=2, default=str))
+        self._set_champion(champ)  # copy to the live path atomically
 
     def rollback(self) -> str:
         """Re-promote the champion before the current one (manual use)."""

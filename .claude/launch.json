@@ -1,0 +1,33 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ripple-api",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "backend/run.sh",
+        "data/export/v1",
+        "8080"
+      ],
+      "port": 8080
+    },
+    {
+      "name": "ripple-web",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd web && NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_RIPPLE_DATA_URL=http://localhost:8080/v1 npm run dev"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "ripple-engine",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "make engine"
+      ],
+      "port": 8090
+    }
+  ]
+}

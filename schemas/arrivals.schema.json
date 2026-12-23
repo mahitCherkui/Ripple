@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ripple.local/schemas/v1/arrivals.schema.json",
+  "title": "Upcoming arrivals at one stop (arrivals/<stop_id>.json)",
+  "type": "object",
+  "properties": {
+    "stop_id": {
+      "type": "string"
+    },
+    "stop_name": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "data_age_s": {
+      "type": "number"
+    },
+    "data_late": {
+      "type": "boolean"
+    },
+    "arrivals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "trip_id": {
+            "type": "string"
+          },
+          "route_id": {
+            "type": "string"
+          },
+          "stop_id": {
+            "type": "string"
+          },
+          "headsign": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scheduled": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "ripple": {
+            "type": "object",
+            "properties": {
+              "predicted": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "low": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "high": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "predicted",
+              "low",
+              "high"
+            ],
+            "additionalProperties": true
+          },
+          "capmetro_predicted": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "crash_ahead": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "incident_id": {
+                    "type": "string"
+                  },
+                  "extra_min": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "incident_id",
+                  "extra_min"
+                ],
+                "additionalProperties": true
+              }
+            ]
+          },
+          "suggestion": {
+            "type": [
+              "object",
+              "string",
+              "null"
+            ]
+          },
+          "model": {
+            "enum": [
+              "trained",
+              "physics"
+            ]
+          }
+        },
+        "required": [
+          "trip_id",
+          "route_id",
+          "stop_id",
+          "headsign",
+          "scheduled",
+          "ripple",
+          "capmetro_predicted",
+          "crash_ahead",
+          "suggestion",
+          "model"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "stop_id",
+    "stop_name",
+    "generated_at",
+    "data_age_s",
+    "data_late",
+    "arrivals"
+  ],
+  "additionalProperties": true
+}

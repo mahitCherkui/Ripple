@@ -20,3 +20,9 @@ web/next-env.d.ts
 
 .DS_Store
 .env
+
+# Java backend build output
+backend/build/
+
+# Go engine build output
+engine/build/

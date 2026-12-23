@@ -1,0 +1,10 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+extend = "../../pyproject.toml"
+target-version = "py312"  # uses 3.12 f-string syntax
+
+[tool.ruff.lint.per-file-ignores]
+"ripple_gnn/evaluate.py" = ["E501"]  # results tables built from long f-strings

@@ -33,3 +33,15 @@ def coverage(y, lo, hi) -> float | None:
     if not ok.any():
         return None
     return round(float(((y[ok] >= lo[ok]) & (y[ok] <= hi[ok])).mean()), 4)
+
+
+def epoch_s(x) -> np.ndarray:
+    """Timestamps as float seconds since 1970, whatever their stored unit (ns, us, ms, s).
+
+    pandas may store datetimes at different resolutions (parquet files, pandas 3 defaults);
+    comparing their raw int64 values across columns would silently mix units.
+    """
+    s = pd.to_datetime(pd.Series(x).reset_index(drop=True), utc=True).dt.as_unit("ns")
+    out = s.astype("int64").to_numpy() / 1e9
+    out[s.isna().to_numpy()] = np.nan  # NaT would otherwise become year 1677
+    return out

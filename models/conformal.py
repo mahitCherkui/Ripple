@@ -20,6 +20,7 @@ from collections import deque
 from dataclasses import dataclass, field
 
 import numpy as np
+import pandas as pd
 
 
 def conformity_scores(y, lo, hi) -> np.ndarray:
@@ -40,6 +41,33 @@ def conformal_quantile(scores: np.ndarray, alpha: float) -> float:
     if k < 1:
         return -np.inf
     return float(scores[k - 1])
+
+
+def serving_q_norm(y, lo, hi, buckets, alpha: float = 0.2, min_rows: int = 200,
+                   floor: float = 0.0) -> dict[int, float]:
+    """Per-horizon widening for served ranges, from a window of recent outcomes.
+
+    Normalized CQR: score = (how far outside [lo, hi] the truth fell) / band width; q is
+    the finite-sample (1 - alpha) quantile of those scores, per predicted-horizon bucket
+    (buckets with < min_rows borrow the pooled q). Served range: [lo - q*w, hi + q*w].
+
+    Unlike the end state of an online ACI run, which swings with the last hour's traffic,
+    this is a quantile over many hours, and `floor` (0 by default) stops it from ever
+    narrowing ranges below the model's own 10-90% band.
+    """
+    from evaluation.metrics import epoch_s
+
+    y, lo, hi = (epoch_s(v) for v in (y, lo, hi))
+    scores = conformity_scores(y, lo, hi) / np.maximum(hi - lo, 30.0)
+    buckets = np.asarray(buckets)
+    pooled = conformal_quantile(scores, alpha)
+    out = {}
+    for b in np.unique(buckets[~pd.isna(buckets)]):
+        m = buckets == b
+        q = conformal_quantile(scores[m], alpha) if m.sum() >= min_rows else pooled
+        if np.isfinite(q):
+            out[int(b)] = round(max(float(q), floor), 4)
+    return out
 
 
 @dataclass

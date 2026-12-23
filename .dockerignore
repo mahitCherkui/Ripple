@@ -1,0 +1,11 @@
+.git
+.venv
+data
+web/node_modules
+web/.next
+backend/build
+**/__pycache__
+.pytest_cache
+.ruff_cache
+*.egg-info
+docs/results/history

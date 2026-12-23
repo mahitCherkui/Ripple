@@ -6,6 +6,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from evaluation.contract import check
 from evaluation.live import LiveState, SwapLock, tick
 from pipeline import lake
 from pipeline.build import build
@@ -41,6 +42,8 @@ def test_tick_writes_fresh_complete_arrivals(built, tmp_path, monkeypatch):
     one = json.loads(files[0].read_text())
     assert one["arrivals"] and all(a["ripple"]["predicted"] >= one["generated_at"] for a in one["arrivals"])
     assert not any(p.name.endswith(".tmp") for p in out.rglob("*"))  # atomic writes left no debris
+    report = check(out)  # what the website reads matches the published schemas
+    assert report["ok"], report["errors"]
 
 
 def test_swap_lock_is_exclusive(tmp_path):
